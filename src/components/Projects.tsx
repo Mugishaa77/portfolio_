@@ -7,6 +7,7 @@ import nv from '../media/nv.png';
 import discoverGolf from '../media/discover_golf.png';
 import vegrid from '../media/Vegrid.png';
 import rafiki from '../media/RafikiMarine.png';
+import jakazi from '../media/jakazi.png';
 
 /* ─── Palette ──────────────────────────────────────────────────────────────
    Basalt Black  #363636   Leaf Green  #457534
@@ -15,6 +16,16 @@ import rafiki from '../media/RafikiMarine.png';
 const ACCENTS = ['#457534', '#F58F1F', '#7D8285', '#363636'];
 
 const featuredProjects = [
+  {
+    title: "Jakazi App",
+    description: "A Kenyan staffing platform that connects households with verified domestic workers through identity verification, background screening, reviews, and a transparent hiring process.",
+    tech: ["React", "TypeScript", "WebSockets", "Node.js", "Prisma", "JWT Authentication", "Multi-user Interfaces"],
+    codeLink: "https://github.com/Mugishaa77/mjakazi",
+    image: jakazi,
+    liveLink: "https://mjakazi.vercel.app/",
+    role: "Full stack",
+
+  },
   {
     title: "Rafiki Marine Life Ltd",
     description: "Built a responsive Next.js website for Rafiki Marine, featuring a premium marine life showcase, species catalog, inquiry system, multilingual translation support, and conservation-focused storytelling experience.",
