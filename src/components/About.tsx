@@ -7,6 +7,8 @@ const About = () => {
 
   const handleDownload = () => {
     const link = document.createElement('a');
+    link.href = '/Sally_Wanga_CV.pdf';
+    link.download = 'Sally_Wanga_CV.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
