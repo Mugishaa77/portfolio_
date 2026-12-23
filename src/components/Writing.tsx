@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { FaMedium, FaArrowRight } from 'react-icons/fa';
+import { useEffect, useRef } from 'react';
+import { FaMedium, FaArrowRight, FaTimes } from 'react-icons/fa';
 
 const fontVoice = "'EB Garamond', Georgia, serif";
 const fontHead = "'Cormorant Garamond', Georgia, serif";
@@ -64,61 +64,76 @@ const posts: Post[] = [
   },
 ];
 
-const Writing = () => {
+/* Native <dialog>: showModal() gives focus trapping, Esc to close and an
+   inert page behind it for free. Clicking the backdrop also closes it. */
+const WritingModal = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
   return (
-    <section
-      id="writing"
-      className="py-20 md:py-28 px-6 md:px-16 relative overflow-hidden"
-      style={{ background: '#26221E' }}
+    <dialog
+      ref={ref}
+      aria-labelledby="writing-title"
+      onClose={onClose}
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      className="writing-dialog"
+      style={{
+        width: 'min(760px, calc(100vw - 2rem))',
+        maxHeight: '86vh',
+        margin: 'auto',
+        padding: 0,
+        border: '1px solid #7D8285',
+        borderRadius: '12px',
+        background: '#26221E',
+        color: '#F2EFE9',
+      }}
     >
-      <div aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '1px', background: '#457534', opacity: 0.5 }} />
+      <div style={{ padding: 'clamp(1.25rem, 4vw, 2.25rem)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+          <div>
+            <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '16px', color: '#8FBB6E', marginBottom: '6px' }}>
+              Notes from the work
+            </p>
+            <h2 id="writing-title" style={{ fontFamily: fontHead, fontWeight: 500, fontSize: 'clamp(1.9rem, 4vw, 2.5rem)', color: '#F2EFE9', lineHeight: 1.1 }}>
+              Writing<span style={{ color: '#F58F1F' }}>.</span>
+            </h2>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            autoFocus
+            style={{ background: 'none', border: '1px solid #7D8285', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#C9C5BD', cursor: 'pointer', flexShrink: 0 }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = '#F58F1F'; e.currentTarget.style.color = '#F58F1F'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = '#7D8285'; e.currentTarget.style.color = '#C9C5BD'; }}
+          >
+            <FaTimes size={13} />
+          </button>
+        </div>
 
-      <div className="max-w-5xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '17px', color: '#8FBB6E', marginBottom: '10px' }}>
-            Notes from the work
-          </p>
-          <h2 style={{
-            fontFamily: fontHead, fontWeight: 500,
-            fontSize: 'clamp(2.2rem, 4.5vw, 3.2rem)', color: '#F2EFE9',
-            marginBottom: '10px', letterSpacing: '-0.01em',
-          }}>
-            Writing<span style={{ color: '#F58F1F' }}>.</span>
-          </h2>
-          <p style={{ fontFamily: fontVoice, fontSize: '18px', color: '#A9A59D', maxWidth: '38rem', lineHeight: 1.6 }}>
-            I write on Medium about frontend architecture and UX engineering, and share it with
-            1,400+ followers on LinkedIn.
-          </p>
-        </motion.div>
+        <p style={{ fontFamily: fontVoice, fontSize: '16.5px', color: '#A9A59D', marginTop: '10px', lineHeight: 1.6 }}>
+          I write on Medium about frontend architecture and UX engineering, and share it with 1,400+ followers on LinkedIn.
+        </p>
 
-        <div className="grid md:grid-cols-2" style={{ columnGap: '48px' }}>
-          {posts.map((post, idx) => (
-            <motion.a
+        <div style={{ marginTop: '12px' }}>
+          {posts.map(post => (
+            <a
               key={post.href}
               href={post.href}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (idx % 4) * 0.06 }}
               className="group"
-              style={{
-                display: 'block', textDecoration: 'none',
-                padding: '18px 0',
-                borderBottom: '1px dashed rgba(125,130,133,0.45)',
-              }}
+              style={{ display: 'block', textDecoration: 'none', padding: '14px 0', borderBottom: '1px dashed rgba(125,130,133,0.45)' }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '16px' }}>
                 <h3
                   className="transition-colors group-hover:text-[#F58F1F]"
-                  style={{ fontFamily: fontHead, fontSize: '1.35rem', fontWeight: 600, color: '#F2EFE9', lineHeight: 1.25 }}
+                  style={{ fontFamily: fontHead, fontSize: '1.25rem', fontWeight: 600, color: '#F2EFE9', lineHeight: 1.25 }}
                 >
                   {post.title}
                 </h3>
@@ -126,44 +141,36 @@ const Writing = () => {
                   {post.date}
                 </span>
               </div>
-              <p style={{ fontFamily: fontVoice, fontSize: '16px', color: '#C9C5BD', marginTop: '4px', lineHeight: 1.5 }}>
+              <p style={{ fontFamily: fontVoice, fontSize: '15.5px', color: '#C9C5BD', marginTop: '2px', lineHeight: 1.5 }}>
                 {post.note}
               </p>
               {post.featured && (
                 <span style={{
-                  display: 'inline-block', marginTop: '8px',
-                  fontFamily: fontVoice, fontStyle: 'italic', fontSize: '13.5px',
+                  display: 'inline-block', marginTop: '6px',
+                  fontFamily: fontVoice, fontStyle: 'italic', fontSize: '13px',
                   color: '#F58F1F', border: '1px solid rgba(245,143,31,0.5)',
                   borderRadius: '20px', padding: '1px 10px',
                 }}>
                   {post.featured}
                 </span>
               )}
-            </motion.a>
+            </a>
           ))}
         </div>
 
-        <motion.a
+        <a
           href="https://swugisha.medium.com/"
           target="_blank"
           rel="noopener noreferrer"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: '10px', marginTop: '36px',
-            fontFamily: fontVoice, fontStyle: 'italic', fontSize: '19px',
-            color: '#8FBB6E', textDecoration: 'none',
-          }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginTop: '22px', fontFamily: fontVoice, fontStyle: 'italic', fontSize: '18px', color: '#8FBB6E', textDecoration: 'none' }}
           onMouseEnter={e => e.currentTarget.style.color = '#F58F1F'}
           onMouseLeave={e => e.currentTarget.style.color = '#8FBB6E'}
         >
-          <FaMedium size={16} /> Read everything on Medium <FaArrowRight size={12} />
-        </motion.a>
+          <FaMedium size={15} /> Read everything on Medium <FaArrowRight size={11} />
+        </a>
       </div>
-    </section>
+    </dialog>
   );
 };
 
-export default Writing;
+export default WritingModal;

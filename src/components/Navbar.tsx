@@ -9,7 +9,6 @@ const sections: { id: string; label: string; bgType: BgType }[] = [
   { id: 'experience', label: 'Experience', bgType: 'light' },
   { id: 'projects',   label: 'Projects',   bgType: 'dark'  },
   { id: 'skills',     label: 'Skills',     bgType: 'light' },
-  { id: 'writing',    label: 'Writing',    bgType: 'dark'  },
   { id: 'contact',    label: 'Contact',    bgType: 'light' },
 ];
 

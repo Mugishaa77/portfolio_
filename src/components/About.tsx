@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaDownload, FaTimes } from 'react-icons/fa';
+import { FaDownload, FaTimes, FaFeatherAlt } from 'react-icons/fa';
+import WritingModal from './Writing';
 
 const About = () => {
   const [showModal, setShowModal] = useState(false);
+  const [showWriting, setShowWriting] = useState(false);
 
   const handleDownload = () => {
     const link = document.createElement('a');
@@ -63,13 +65,13 @@ const About = () => {
               lineHeight: 1.75,
             }}>
               <p style={{ color: '#C9C5BD' }}>
-                I'm a <span style={{ color: '#8FBB6E', fontStyle: 'italic' }}>full-stack software engineer</span> in
-                Nairobi, working remotely. I build production software end to end, from Django and Celery
-                pipelines that poll solar inverters every minute to{' '}
+                I'm a <span style={{ color: '#8FBB6E', fontStyle: 'italic' }}>systems software engineer and architect</span> in
+                Nairobi, working remotely. I design how software fits together (the data models, services,
+                background jobs and integrations underneath, and the APIs and interfaces on top), then build it
+                end to end in{' '}
                 <span style={{ color: '#D9D6D0', borderBottom: '1px solid #7D8285', paddingBottom: '1px' }}>
-                  Next.js
-                </span>
-                {' '}platforms with verified, multi-role workflows and the Android apps people use in the field.
+                  Python, Django, TypeScript and Next.js
+                </span>.
               </p>
 
               <p style={{ color: '#C9C5BD' }}>
@@ -81,9 +83,9 @@ const About = () => {
               </p>
 
               <p style={{ color: '#C9C5BD' }}>
-                On the systems side I design schemas, background jobs, third-party integrations and auth. On
-                the interface side I care about component architecture, accessibility and the small interaction
-                details. I debug methodically, document what I build, review AI-generated code critically, and
+                I think in data and state transitions: messy real-world workflows modelled as clean schemas,
+                jobs and integrations, with auth and access control designed in from the start. On the interface
+                side I care about component architecture, accessibility and the small interaction details. I debug methodically, document what I build, review AI-generated code critically, and
                 write publicly about UI engineering.
               </p>
             </div>
@@ -155,9 +157,30 @@ const About = () => {
               <FaDownload size={13} />
               Download my CV
             </motion.button>
+
+            {/* writing lives in a modal: available, not in the way */}
+            <button
+              onClick={() => setShowWriting(true)}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '10px',
+                marginLeft: '22px', padding: '13px 4px',
+                background: 'none', border: 'none',
+                color: '#C9C5BD',
+                fontFamily: "'EB Garamond', Georgia, serif",
+                fontStyle: 'italic', fontSize: '17px',
+                cursor: 'pointer', transition: 'color 0.2s',
+              }}
+              onMouseEnter={e => e.currentTarget.style.color = '#F58F1F'}
+              onMouseLeave={e => e.currentTarget.style.color = '#C9C5BD'}
+            >
+              <FaFeatherAlt size={13} />
+              <span style={{ borderBottom: '1px solid #7D8285', paddingBottom: '1px' }}>Read my writing</span>
+            </button>
           </motion.div>
         </div>
       </section>
+
+      <WritingModal open={showWriting} onClose={() => setShowWriting(false)} />
 
       {/* Modal same paper-and-ink language as the rest of the site */}
       {showModal && (

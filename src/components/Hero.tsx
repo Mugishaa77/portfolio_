@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa';
 
 const NAME = "Sally Wanga";
-const DESC_A = "I build production software end to end: Django pipelines that poll solar inverters every minute, Next.js platforms with verified multi-role workflows, ";
+const DESC_A = "I design software systems and build them end to end: the architecture, data models, services and background jobs underneath, ";
 const DESC_B = "and";
-const DESC_C = " Android apps that feel as good to use as they are to build.";
+const DESC_C = " the interfaces that make them feel effortless to use.";
 
 const socialLinks = [
   { Icon: FaGithub,   href: "https://github.com/Mugishaa77",         label: "GitHub",   hover: "#457534" },
@@ -178,7 +178,7 @@ const Hero = () => {
             letterSpacing: '0.01em',
           }}
         >
-          Open to remote full-stack and frontend roles, contract engineering, and AI code evaluation.
+          Open to systems engineering, software architecture and full-stack roles, remote or contract.
         </motion.p>
 
         {/* name basalt black with a tangerine period, a small deliberate mark */}
@@ -212,7 +212,7 @@ const Hero = () => {
             marginBottom: '10px',
           }}
         >
-          Full-stack software engineer · Systems & UI
+          Systems software engineer & architect
         </motion.p>
         <motion.div
           initial={{ scaleX: 0 }}

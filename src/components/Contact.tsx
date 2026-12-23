@@ -75,6 +75,8 @@ const Contact = () => {
 
   return (
     <section id="contact" className="py-20 md:py-28 px-6 md:px-16 relative" style={{ background: '#F7F4EC' }}>
+      {/* hairline between two cream sections */}
+      <div aria-hidden style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 'min(340px, 60%)', height: '1px', background: '#7D8285', opacity: 0.35 }} />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;1,500;1,600&display=swap');
       `}</style>

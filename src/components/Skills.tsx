@@ -350,7 +350,7 @@ const Skills = () => {
               fontStyle: 'italic',
               fontSize: '14px', color: '#457534',
             }}>
-              Full-stack engineer · Systems & UI · Django · Next.js · Android
+              Systems engineer & architect · Django · Next.js · PostgreSQL · Android
             </p>
           </div>
         </motion.div>
