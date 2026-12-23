@@ -55,10 +55,10 @@ const skills: { icon: IconType; name: string; category: Category }[] = [
 ];
 
 const categoryMeta: Record<Category, { label: string; accent: string }> = {
-  backend:  { label: 'Backend, data & auth',        accent: '#457534' },
-  frontend: { label: 'Frontend',                    accent: '#F58F1F' },
-  mobile:   { label: 'Mobile, real-time & payments', accent: '#363636' },
-  devops:   { label: 'DevOps, quality & tooling',   accent: '#7D8285' },
+  backend:  { label: 'Backend, data & auth',        accent: 'var(--leaf)' },
+  frontend: { label: 'Frontend',                    accent: 'var(--citrus)' },
+  mobile:   { label: 'Mobile, real-time & payments', accent: 'var(--accent-3)' },
+  devops:   { label: 'DevOps, quality & tooling',   accent: 'var(--accent-4)' },
 };
 
 // Ghosted brand icons down the right edge, generated from the skills above
@@ -66,7 +66,7 @@ const GHOST_LEFTS = [82, 88, 78, 86, 80, 89, 84, 91, 79, 87];
 const ghostSource = skills.filter((_, i) => i % 2 === 0);
 const ghostIcons = ghostSource.map((s, i) => ({
   Icon: s.icon,
-  color: categoryMeta[s.category].accent === '#363636' ? '#7D8285' : categoryMeta[s.category].accent,
+  color: categoryMeta[s.category].accent,
   top: `${3 + (i * 95) / (ghostSource.length - 1)}%`,
   left: `${GHOST_LEFTS[i % GHOST_LEFTS.length]}%`,
   size: 52 + ((i * 7) % 16),
@@ -104,7 +104,7 @@ const Skills = () => {
     <section
       id="skills"
       className="py-20 px-6 md:px-12 relative overflow-hidden"
-      style={{ background: '#F7F4EC' }}
+      style={{ background: 'var(--glow-b)' }}
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;1,500;1,600&display=swap');
@@ -113,7 +113,7 @@ const Skills = () => {
       {/* Wavy SVG divider top */}
       <div aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, lineHeight: 0 }}>
         <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block', width: '100%' }}>
-          <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,0 1440,24 L1440,0 L0,0 Z" fill="#26221E" fillOpacity="0.06" />
+          <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,0 1440,24 L1440,0 L0,0 Z" fill="var(--night)" fillOpacity="0.06" />
         </svg>
       </div>
 
@@ -121,8 +121,8 @@ const Skills = () => {
       <div aria-hidden style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         backgroundImage: `
-          linear-gradient(#7D828510 1px, transparent 1px),
-          linear-gradient(90deg, #7D828510 1px, transparent 1px)
+          linear-gradient(color-mix(in srgb, var(--stone) 6%, transparent) 1px, transparent 1px),
+          linear-gradient(90deg, color-mix(in srgb, var(--stone) 6%, transparent) 1px, transparent 1px)
         `,
         backgroundSize: '48px 48px',
         maskImage: 'radial-gradient(ellipse at 50% 50%, black 30%, transparent 80%)',
@@ -173,7 +173,7 @@ const Skills = () => {
             A ${radiusX} ${radiusY} 0 0 1 ${dots[dots.length - 1].left}% ${dots[dots.length - 1].top}%
           `}
           fill="none"
-          stroke="#457534"
+          stroke="var(--leaf)"
           strokeWidth="1.2"
           strokeDasharray="3 6"
           opacity="0.4"
@@ -204,8 +204,8 @@ const Skills = () => {
             width: '6px',
             height: '6px',
             borderRadius: '50%',
-            background: i % 3 === 0 ? '#457534' : (i % 3 === 1 ? '#F58F1F' : '#7D8285'),
-            boxShadow: `0 0 8px ${i % 3 === 0 ? '#457534' : (i % 3 === 1 ? '#F58F1F' : '#7D8285')}`,
+            background: i % 3 === 0 ? 'var(--leaf)' : (i % 3 === 1 ? 'var(--citrus)' : 'var(--stone)'),
+            boxShadow: `0 0 8px ${i % 3 === 0 ? 'var(--leaf)' : (i % 3 === 1 ? 'var(--citrus)' : 'var(--stone)')}`,
             pointerEvents: 'none',
             zIndex: 0,
           }}
@@ -224,10 +224,10 @@ const Skills = () => {
             display: 'inline-flex', alignItems: 'center', gap: '8px',
             marginBottom: '16px',
           }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#457534', display: 'inline-block' }} />
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--leaf)', display: 'inline-block' }} />
             <p style={{
               fontFamily: "'EB Garamond', Georgia, serif",
-              fontStyle: 'italic', fontSize: '17px', color: '#457534',
+              fontStyle: 'italic', fontSize: '17px', color: 'var(--leaf)',
             }}>
               My tech stack
             </p>
@@ -236,15 +236,15 @@ const Skills = () => {
             fontFamily: "'Cormorant Garamond', Georgia, serif",
             fontWeight: 500,
             fontSize: 'clamp(2.2rem, 4.5vw, 3.2rem)',
-            color: '#363636',
+            color: 'var(--ink)',
             marginBottom: '10px',
             letterSpacing: '-0.01em',
           }}>
-            Skills & tools<span style={{ color: '#F58F1F' }}>.</span>
+            Skills & tools<span style={{ color: 'var(--citrus)' }}>.</span>
           </h2>
           <p style={{
             fontFamily: "'EB Garamond', Georgia, serif",
-            fontSize: '18px', color: '#7D8285',
+            fontSize: '18px', color: 'var(--stone)',
           }}>
             What I use day to day, from schema and background jobs to interfaces and Android apps
           </p>
@@ -261,17 +261,17 @@ const Skills = () => {
                   <span style={{
                     display: 'inline-block', width: '10px', height: '10px',
                     borderRadius: '50%', background: meta.accent,
-                    boxShadow: `0 0 8px ${meta.accent}88`,
+                    boxShadow: `0 0 8px color-mix(in srgb, ${meta.accent} 53%, transparent)`,
                   }} />
                   <h3 style={{
                     fontFamily: "'EB Garamond', Georgia, serif",
                     fontStyle: 'italic',
                     fontSize: '17px',
-                    color: meta.accent,
+                    color: `color-mix(in srgb, ${meta.accent} 58%, var(--ink))`,
                   }}>
                     {meta.label}
                   </h3>
-                  <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, ${meta.accent}33, transparent)` }} />
+                  <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, color-mix(in srgb, ${meta.accent} 20%, transparent), transparent)` }} />
                 </div>
 
                 {/* Skill cards */}
@@ -300,8 +300,8 @@ const Skills = () => {
                         gap: '8px',
                         padding: '16px 20px',
                         borderRadius: '8px',
-                        border: `1px solid #363636`,
-                        background: '#FFFDF8',
+                        border: `1px solid var(--ink)`,
+                        background: 'var(--card)',
                         transition: 'all 0.2s ease',
                         cursor: 'default',
                       }}
@@ -310,14 +310,14 @@ const Skills = () => {
                           (e.currentTarget as HTMLDivElement).style.boxShadow = `4px 4px 0 ${meta.accent}`;
                         }}
                         onMouseLeave={e => {
-                          (e.currentTarget as HTMLDivElement).style.borderColor = '#363636';
+                          (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--ink)';
                           (e.currentTarget as HTMLDivElement).style.boxShadow = 'none';
                         }}
                       >
                         <skill.icon style={{ fontSize: '26px', color: meta.accent }} />
                         <span style={{
                           fontFamily: "'EB Garamond', Georgia, serif",
-                          fontSize: '13px', color: '#5C5F61', whiteSpace: 'nowrap',
+                          fontSize: '13px', color: 'var(--ink-2)', whiteSpace: 'nowrap',
                         }}>
                           {skill.name}
                         </span>
@@ -341,14 +341,14 @@ const Skills = () => {
             display: 'inline-flex', alignItems: 'center', gap: '10px',
             padding: '10px 20px',
             borderRadius: '8px',
-            border: '1px solid #363636',
-            background: '#FFFDF8',
+            border: '1px solid var(--ink)',
+            background: 'var(--card)',
           }}>
             <span style={{ fontSize: '14px' }}>⚡</span>
             <p style={{
               fontFamily: "'EB Garamond', Georgia, serif",
               fontStyle: 'italic',
-              fontSize: '14px', color: '#457534',
+              fontSize: '14px', color: 'var(--leaf)',
             }}>
               Systems engineer & architect · Django · Next.js · PostgreSQL · Android
             </p>

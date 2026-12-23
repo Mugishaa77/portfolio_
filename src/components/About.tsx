@@ -22,13 +22,13 @@ const About = () => {
       <section
         id="about"
         className="py-32 px-6 md:px-16 relative overflow-hidden"
-        style={{ background: '#26221E' }}
+        style={{ background: 'var(--night)' }}
       >
         <CitrusSlice />
 
         {/* thin leaf-green rule, top and bottom echoes the hero's hairline */}
-        <div aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '1px', background: '#457534', opacity: 0.5 }} />
-        <div aria-hidden style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '1px', background: '#457534', opacity: 0.5 }} />
+        <div aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '1px', background: 'var(--leaf)', opacity: 0.5 }} />
+        <div aria-hidden style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '1px', background: 'var(--leaf)', opacity: 0.5 }} />
 
         <div className="max-w-2xl ml-auto relative z-10" style={{ paddingTop: '5rem', paddingBottom: '5rem' }}>
           <motion.div
@@ -42,7 +42,7 @@ const About = () => {
               fontFamily: "'EB Garamond', Georgia, serif",
               fontStyle: 'italic',
               fontSize: '17px',
-              color: '#8FBB6E',
+              color: 'var(--leaf-soft)',
               marginBottom: '14px',
             }}>
               A little about me
@@ -52,11 +52,11 @@ const About = () => {
               fontFamily: "'Cormorant Garamond', Georgia, serif",
               fontWeight: 500,
               fontSize: 'clamp(2.2rem, 4.5vw, 3.2rem)',
-              color: '#F2EFE9',
+              color: 'var(--on-night)',
               marginBottom: '28px',
               letterSpacing: '-0.01em',
             }}>
-              About me<span style={{ color: '#F58F1F' }}>.</span>
+              About me<span style={{ color: 'var(--citrus)' }}>.</span>
             </h2>
 
             <div className="space-y-6" style={{
@@ -64,25 +64,25 @@ const About = () => {
               fontSize: '19px',
               lineHeight: 1.75,
             }}>
-              <p style={{ color: '#C9C5BD' }}>
-                I'm a <span style={{ color: '#8FBB6E', fontStyle: 'italic' }}>systems software engineer and architect</span> in
+              <p style={{ color: 'var(--on-night-2)' }}>
+                I'm a <span style={{ color: 'var(--leaf-soft)', fontStyle: 'italic' }}>systems software engineer and architect</span> in
                 Nairobi, working remotely. I design how software fits together (the data models, services,
                 background jobs and integrations underneath, and the APIs and interfaces on top), then build it
                 end to end in{' '}
-                <span style={{ color: '#D9D6D0', borderBottom: '1px solid #7D8285', paddingBottom: '1px' }}>
+                <span style={{ color: 'var(--on-night-hi)', borderBottom: '1px solid var(--stone)', paddingBottom: '1px' }}>
                   Python, Django, TypeScript and Next.js
                 </span>.
               </p>
 
-              <p style={{ color: '#C9C5BD' }}>
-                At <span style={{ color: '#D9D6D0' }}>VeGrid</span> I'm the lead contributor on an 83-model
+              <p style={{ color: 'var(--on-night-2)' }}>
+                At <span style={{ color: 'var(--on-night-hi)' }}>VeGrid</span> I'm the lead contributor on an 83-model
                 energy platform serving customers, installers, distributors, dealers and financiers on web and
                 Android. Before that I led the dashboard at DataDrive Africa and was the top contributor on
                 Nairobi Verified's marketplace. In my own time I built{' '}
-                <span style={{ color: '#D9D6D0' }}>JaKazi</span>, a verified domestic-staffing marketplace.
+                <span style={{ color: 'var(--on-night-hi)' }}>JaKazi</span>, a verified domestic-staffing marketplace.
               </p>
 
-              <p style={{ color: '#C9C5BD' }}>
+              <p style={{ color: 'var(--on-night-2)' }}>
                 I think in data and state transitions: messy real-world workflows modelled as clean schemas,
                 jobs and integrations, with auth and access control designed in from the start. On the interface
                 side I care about component architecture, accessibility and the small interaction details. I debug methodically, document what I build, review AI-generated code critically, and
@@ -104,16 +104,16 @@ const About = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.15 + i * 0.08 }}
-                  style={{ borderTop: `1px solid ${i % 2 === 0 ? '#457534' : '#F58F1F'}`, paddingTop: '12px' }}
+                  style={{ borderTop: `1px solid ${i % 2 === 0 ? 'var(--leaf)' : 'var(--citrus)'}`, paddingTop: '12px' }}
                 >
                   <dt style={{
                     fontFamily: "'Cormorant Garamond', Georgia, serif",
                     fontSize: '2.2rem', fontWeight: 500, lineHeight: 1,
-                    color: i % 2 === 0 ? '#8FBB6E' : '#F58F1F',
+                    color: i % 2 === 0 ? 'var(--leaf-soft)' : 'var(--citrus)',
                   }}>
                     {s.n}
                   </dt>
-                  <dd style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '15px', color: '#A9A59D', marginTop: '6px', lineHeight: 1.4 }}>
+                  <dd style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '15px', color: 'var(--on-night-3)', marginTop: '6px', lineHeight: 1.4 }}>
                     {s.l}
                   </dd>
                 </motion.div>
@@ -124,7 +124,7 @@ const About = () => {
             <div style={{
               marginTop: '36px', marginBottom: '32px',
               height: '1px', width: '100%',
-              background: '#7D8285',
+              background: 'var(--stone)',
               opacity: 0.3,
             }} />
 
@@ -136,9 +136,9 @@ const About = () => {
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '10px',
                 padding: '13px 30px',
-                background: '#457534',
-                border: '1px solid #457534',
-                color: '#1A160F',
+                background: 'var(--leaf)',
+                border: '1px solid var(--leaf)',
+                color: 'var(--on-leaf)',
                 fontFamily: "'EB Garamond', Georgia, serif",
                 fontSize: '17px',
                 fontWeight: 600,
@@ -147,11 +147,11 @@ const About = () => {
               }}
               onMouseEnter={e => {
                 e.currentTarget.style.background = 'transparent';
-                e.currentTarget.style.color = '#8FBB6E';
+                e.currentTarget.style.color = 'var(--leaf-soft)';
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.background = '#457534';
-                e.currentTarget.style.color = '#1A160F';
+                e.currentTarget.style.background = 'var(--leaf)';
+                e.currentTarget.style.color = 'var(--on-leaf)';
               }}
             >
               <FaDownload size={13} />
@@ -165,16 +165,16 @@ const About = () => {
                 display: 'inline-flex', alignItems: 'center', gap: '10px',
                 marginLeft: '22px', padding: '13px 4px',
                 background: 'none', border: 'none',
-                color: '#C9C5BD',
+                color: 'var(--on-night-2)',
                 fontFamily: "'EB Garamond', Georgia, serif",
                 fontStyle: 'italic', fontSize: '17px',
                 cursor: 'pointer', transition: 'color 0.2s',
               }}
-              onMouseEnter={e => e.currentTarget.style.color = '#F58F1F'}
-              onMouseLeave={e => e.currentTarget.style.color = '#C9C5BD'}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--citrus)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--on-night-2)'}
             >
               <FaFeatherAlt size={13} />
-              <span style={{ borderBottom: '1px solid #7D8285', paddingBottom: '1px' }}>Read my writing</span>
+              <span style={{ borderBottom: '1px solid var(--stone)', paddingBottom: '1px' }}>Read my writing</span>
             </button>
           </motion.div>
         </div>
@@ -185,15 +185,15 @@ const About = () => {
       {/* Modal same paper-and-ink language as the rest of the site */}
       {showModal && (
         <div className="fixed inset-0 flex items-center justify-center z-50 p-4"
-          style={{ background: 'rgba(38,34,30,0.7)' }}
+          style={{ background: 'color-mix(in srgb, var(--night) 70%, transparent)' }}
         >
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
             style={{
-              background: '#F7F4EC',
-              border: '1px solid #363636',
+              background: 'var(--paper)',
+              border: '1px solid var(--ink)',
               padding: '30px',
               maxWidth: '420px',
               width: '100%',
@@ -202,7 +202,7 @@ const About = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '18px' }}>
               <h3 style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: '24px', fontWeight: 500, color: '#363636',
+                fontSize: '24px', fontWeight: 500, color: 'var(--ink)',
               }}>
                 Download CV
               </h3>
@@ -211,10 +211,10 @@ const About = () => {
                 aria-label="Close"
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: '#7D8285', padding: '4px',
+                  color: 'var(--stone)', padding: '4px',
                 }}
-                onMouseEnter={e => e.currentTarget.style.color = '#363636'}
-                onMouseLeave={e => e.currentTarget.style.color = '#7D8285'}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--ink)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'var(--stone)'}
               >
                 <FaTimes size={14} />
               </button>
@@ -222,14 +222,14 @@ const About = () => {
 
             <p style={{
               fontFamily: "'EB Garamond', Georgia, serif",
-              color: '#5C5F61', marginBottom: '8px', fontSize: '16px', lineHeight: '1.65',
+              color: 'var(--ink-2)', marginBottom: '8px', fontSize: '16px', lineHeight: '1.65',
             }}>
               You're about to download my CV. It covers my experience, skills and background in more detail.
             </p>
             <p style={{
               fontFamily: "'EB Garamond', Georgia, serif",
               fontStyle: 'italic',
-              color: '#7D8285', fontSize: '15px', marginBottom: '26px', lineHeight: '1.6',
+              color: 'var(--stone)', fontSize: '15px', marginBottom: '26px', lineHeight: '1.6',
             }}>
               Please use it only for genuine recruitment purposes.
             </p>
@@ -239,14 +239,14 @@ const About = () => {
                 onClick={() => setShowModal(false)}
                 style={{
                   flex: 1, padding: '11px 16px',
-                  border: '1px solid #7D8285',
-                  color: '#5C5F61', background: 'transparent',
+                  border: '1px solid var(--stone)',
+                  color: 'var(--ink-2)', background: 'transparent',
                   cursor: 'pointer', fontSize: '15px',
                   fontFamily: "'EB Garamond', Georgia, serif",
                   transition: 'border-color 0.2s',
                 }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = '#363636'}
-                onMouseLeave={e => e.currentTarget.style.borderColor = '#7D8285'}
+                onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--ink)'}
+                onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--stone)'}
               >
                 Cancel
               </button>
@@ -254,9 +254,9 @@ const About = () => {
                 onClick={handleDownload}
                 style={{
                   flex: 1, padding: '11px 16px',
-                  border: '1px solid #457534',
-                  color: '#1A160F',
-                  background: '#457534',
+                  border: '1px solid var(--leaf)',
+                  color: 'var(--on-leaf)',
+                  background: 'var(--leaf)',
                   cursor: 'pointer', fontSize: '15px', fontWeight: 600,
                   fontFamily: "'EB Garamond', Georgia, serif",
                   transition: 'opacity 0.2s',
@@ -305,7 +305,7 @@ const CitrusSlice = () => {
     >
       <motion.circle
         cx={cx} cy={cy} r={rOuter}
-        fill="none" stroke="#457534" strokeWidth={2}
+        fill="none" stroke="var(--leaf)" strokeWidth={2}
         initial={{ pathLength: 0, opacity: 0 }}
         whileInView={{ pathLength: 1, opacity: 0.35 }}
         viewport={{ once: true }}
@@ -315,8 +315,8 @@ const CitrusSlice = () => {
         <motion.path
           key={i}
           d={segmentPath(i)}
-          fill={i === 3 ? 'rgba(245,143,31,0.06)' : 'none'}
-          stroke={i === 3 ? '#F58F1F' : '#7D8285'}
+          fill={i === 3 ? 'color-mix(in srgb, var(--citrus) 6%, transparent)' : 'none'}
+          stroke={i === 3 ? 'var(--citrus)' : 'var(--stone)'}
           strokeWidth={i === 3 ? 1.2 : 0.9}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: i === 3 ? 0.6 : 0.28 }}
@@ -326,7 +326,7 @@ const CitrusSlice = () => {
       ))}
       <motion.circle
         cx={cx} cy={cy} r={rInner}
-        fill="none" stroke="#7D8285" strokeWidth={0.9}
+        fill="none" stroke="var(--stone)" strokeWidth={0.9}
         initial={{ pathLength: 0, opacity: 0 }}
         whileInView={{ pathLength: 1, opacity: 0.3 }}
         viewport={{ once: true }}

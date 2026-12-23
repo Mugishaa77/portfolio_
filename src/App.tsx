@@ -5,6 +5,7 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Navbar from './components/Navbar';
+import ThemePicker from './components/ThemePicker';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
       <Projects />
       <Skills />
       <Contact />
+      {import.meta.env.DEV && <ThemePicker />}
     </div>
   );
 }

@@ -2,13 +2,13 @@ import { motion } from 'framer-motion';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 
 /* ─── Palette ──────────────────────────────────────────────────────────────
-   Basalt Black  #363636   Leaf Green  #457534
-   Sea Grey      #7D8285   Tangerine   #F58F1F
+   Basalt Black  var(--ink)   Leaf Green  var(--leaf)
+   Sea Grey      var(--stone)   Tangerine   var(--citrus)
    ────────────────────────────────────────────────────────────────────── */
 const fontVoice = "'EB Garamond', Georgia, serif";
 const fontHead = "'Cormorant Garamond', Georgia, serif";
 
-const ACCENTS = ['#457534', '#F58F1F', '#7D8285', '#363636'];
+const ACCENTS = ['var(--leaf)', 'var(--citrus)', 'var(--accent-3)', 'var(--accent-4)'];
 
 interface Job {
   when: string;
@@ -90,7 +90,7 @@ const Experience = () => {
     <section
       id="experience"
       className="py-20 md:py-28 px-6 md:px-16 relative overflow-hidden"
-      style={{ background: '#F7F4EC' }}
+      style={{ background: 'var(--glow-a)' }}
     >
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
@@ -101,17 +101,17 @@ const Experience = () => {
           transition={{ duration: 0.6 }}
           className="mb-14"
         >
-          <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '17px', color: '#457534', marginBottom: '10px' }}>
+          <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '17px', color: 'var(--leaf)', marginBottom: '10px' }}>
             Where I've worked
           </p>
           <h2 style={{
             fontFamily: fontHead, fontWeight: 500,
-            fontSize: 'clamp(2.2rem, 4.5vw, 3.2rem)', color: '#363636',
+            fontSize: 'clamp(2.2rem, 4.5vw, 3.2rem)', color: 'var(--ink)',
             marginBottom: '10px', letterSpacing: '-0.01em',
           }}>
-            Experience<span style={{ color: '#F58F1F' }}>.</span>
+            Experience<span style={{ color: 'var(--citrus)' }}>.</span>
           </h2>
-          <p style={{ fontFamily: fontVoice, fontSize: '18px', color: '#7D8285', maxWidth: '36rem' }}>
+          <p style={{ fontFamily: fontVoice, fontSize: '18px', color: 'var(--stone)', maxWidth: '36rem' }}>
             Lead roles on production teams. The numbers come from GitHub commit and PR history.
           </p>
         </motion.div>
@@ -121,7 +121,7 @@ const Experience = () => {
           {/* the vine: one hairline running down the date column */}
           <div aria-hidden className="hidden md:block" style={{
             position: 'absolute', left: '7px', top: '10px', bottom: '10px', width: '1px',
-            background: 'linear-gradient(to bottom, #457534, rgba(245,143,31,0.6), rgba(125,130,133,0.4), transparent)',
+            background: 'linear-gradient(to bottom, var(--leaf), color-mix(in srgb, var(--citrus) 60%, transparent), color-mix(in srgb, var(--stone) 40%, transparent), transparent)',
             opacity: 0.6,
           }} />
 
@@ -142,18 +142,18 @@ const Experience = () => {
                     <span aria-hidden className="hidden md:block" style={{
                       position: 'absolute', left: '2px', top: '8px',
                       width: '11px', height: '11px', borderRadius: '50%',
-                      background: '#F7F4EC', border: `2px solid ${accent}`,
+                      background: 'var(--paper)', border: `2px solid ${accent}`,
                     }} />
-                    <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '16px', color: '#457534' }}>
+                    <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '16px', color: 'var(--leaf)' }}>
                       {job.when}
                     </p>
-                    <p style={{ fontFamily: fontHead, fontSize: '22px', fontWeight: 600, color: '#363636', lineHeight: 1.2, marginTop: '4px' }}>
+                    <p style={{ fontFamily: fontHead, fontSize: '22px', fontWeight: 600, color: 'var(--ink)', lineHeight: 1.2, marginTop: '4px' }}>
                       {job.org}
                     </p>
-                    <p style={{ fontFamily: fontVoice, fontSize: '16px', color: '#5C5F61', marginTop: '2px' }}>
+                    <p style={{ fontFamily: fontVoice, fontSize: '16px', color: 'var(--ink-2)', marginTop: '2px' }}>
                       {job.role}
                     </p>
-                    <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '14px', color: '#7D8285', marginTop: '2px' }}>
+                    <p style={{ fontFamily: fontVoice, fontStyle: 'italic', fontSize: '14px', color: 'var(--stone)', marginTop: '2px' }}>
                       {job.orgNote}
                     </p>
                   </div>
@@ -163,19 +163,19 @@ const Experience = () => {
                     whileHover={{ y: -4, boxShadow: `6px 6px 0 ${accent}` }}
                     transition={{ duration: 0.2 }}
                     style={{
-                      background: '#FFFDF8',
-                      border: '1px solid #363636',
+                      background: 'var(--card)',
+                      border: '1px solid var(--ink)',
                       borderRadius: '12px',
                       padding: 'clamp(1.1rem, 2.5vw, 1.6rem)',
                     }}
                   >
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px 16px' }}>
-                      <h3 style={{ fontFamily: fontHead, fontSize: '1.45rem', fontWeight: 600, color: '#363636', lineHeight: 1.25 }}>
+                      <h3 style={{ fontFamily: fontHead, fontSize: '1.45rem', fontWeight: 600, color: 'var(--ink)', lineHeight: 1.25 }}>
                         {job.headline}
                       </h3>
                       {job.link && (
                         <a href={job.link.href} target="_blank" rel="noopener noreferrer"
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: fontVoice, fontStyle: 'italic', fontSize: '15px', color: '#457534', textDecoration: 'none' }}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: fontVoice, fontStyle: 'italic', fontSize: '15px', color: 'var(--leaf)', textDecoration: 'none' }}
                           onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
                           onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                         >
@@ -189,8 +189,8 @@ const Experience = () => {
                       {job.proof.map(p => (
                         <span key={p} style={{
                           fontFamily: fontVoice, fontSize: '14px', fontWeight: 600,
-                          color: '#8A4B0B', background: 'rgba(245,143,31,0.12)',
-                          border: '1px solid rgba(245,143,31,0.45)',
+                          color: 'var(--citrus-ink)', background: 'color-mix(in srgb, var(--citrus) 12%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--citrus) 45%, transparent)',
                           borderRadius: '6px', padding: '2px 10px',
                         }}>
                           {p}
@@ -202,7 +202,7 @@ const Experience = () => {
                       {job.points.map(point => (
                         <li key={point} style={{
                           display: 'grid', gridTemplateColumns: '14px 1fr', gap: '8px',
-                          fontFamily: fontVoice, fontSize: '16.5px', lineHeight: 1.6, color: '#5C5F61',
+                          fontFamily: fontVoice, fontSize: '16.5px', lineHeight: 1.6, color: 'var(--ink-2)',
                         }}>
                           <span aria-hidden style={{ color: accent, lineHeight: 1.6 }}>❧</span>
                           <span>{point}</span>
@@ -210,14 +210,14 @@ const Experience = () => {
                       ))}
                     </ul>
 
-                    <div style={{ height: '1px', background: '#363636', opacity: 0.1, margin: '18px 0 14px' }} />
+                    <div style={{ height: '1px', background: 'var(--ink)', opacity: 0.1, margin: '18px 0 14px' }} />
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                       {job.tags.map(tag => (
                         <span key={tag} style={{
-                          background: '#F7F4EC', border: '1px solid #7D8285',
+                          background: 'var(--paper)', border: '1px solid var(--stone)',
                           padding: '0.15rem 0.65rem', borderRadius: '4px',
-                          fontSize: '0.78rem', fontFamily: fontVoice, color: '#5C5F61',
+                          fontSize: '0.78rem', fontFamily: fontVoice, color: 'var(--ink-2)',
                         }}>
                           {tag}
                         </span>

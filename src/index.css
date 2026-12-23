@@ -5,15 +5,124 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* ─── Design tokens ─────────────────────────────────────────────────────
+   Every colour on the site comes from these. Palettes switch via
+   <html data-theme="...">; :root holds the default.
+   ────────────────────────────────────────────────────────────────────── */
+:root, [data-theme="classic"] {
+  --night: #26221E;
+  --paper: #F7F4EC;
+  --card: #FFFDF8;
+  --card-2: #EFEAE0;
+  --leaf: #457534;
+  --leaf-soft: #8FBB6E;
+  --citrus: #F58F1F;
+  --citrus-ink: #8A4B0B;
+  --accent-3: #7D8285;
+  --accent-4: #363636;
+  --stone: #7D8285;
+  --ink: #363636;
+  --ink-2: #5C5F61;
+  --on-night: #F2EFE9;
+  --on-night-2: #C9C5BD;
+  --on-night-3: #A9A59D;
+  --on-night-hi: #D9D6D0;
+  --on-leaf: #1A160F;
+}
+
+/* Jeju lagoon: ocean-teal nights, coral and lagoon accents */
+[data-theme="lagoon"] {
+  --night: #0E3A47;
+  --paper: #FBF6EA;
+  --card: #FFFEF9;
+  --card-2: #E6F1EE;
+  --leaf: #2D7A3A;
+  --leaf-soft: #9AD67C;
+  --citrus: #FF8A1F;
+  --citrus-ink: #9A4500;
+  --accent-3: #14958E;
+  --accent-4: #E5484D;
+  --stone: #6A7A80;
+  --ink: #1F313A;
+  --ink-2: #4A5A62;
+  --on-night: #F4F1E8;
+  --on-night-2: #CFE2E0;
+  --on-night-3: #A9C6C4;
+  --on-night-hi: #E3F0EF;
+  --on-leaf: #FFFFFF;
+}
+
+/* Hibiscus dusk: aubergine nights, hibiscus pink and gold */
+[data-theme="hibiscus"] {
+  --night: #2A1736;
+  --paper: #FCF4EE;
+  --card: #FFFCF9;
+  --card-2: #F6E6E3;
+  --leaf: #2B7A4E;
+  --leaf-soft: #F4A6C4;
+  --citrus: #FF7A1A;
+  --citrus-ink: #A0400A;
+  --accent-3: #D33A6E;
+  --accent-4: #D99A00;
+  --stone: #7E7181;
+  --ink: #2E2433;
+  --ink-2: #5A4E5E;
+  --on-night: #F8EEF3;
+  --on-night-2: #DCCADA;
+  --on-night-3: #BBA6B9;
+  --on-night-hi: #EEDFEA;
+  --on-leaf: #FFFFFF;
+}
+
+/* Rainforest: deep green nights, mango, hibiscus red and lagoon blue */
+[data-theme="rainforest"] {
+  --night: #0F2F29;
+  --paper: #F6F4E6;
+  --card: #FFFEF6;
+  --card-2: #E6EEDF;
+  --leaf: #1E7449;
+  --leaf-soft: #8FE0A6;
+  --citrus: #FFA51F;
+  --citrus-ink: #8A4F00;
+  --accent-3: #DC3F58;
+  --accent-4: #1898AD;
+  --stone: #6C786F;
+  --ink: #1E2C26;
+  --ink-2: #4A5951;
+  --on-night: #F1F5EC;
+  --on-night-2: #C8DACF;
+  --on-night-3: #A2B9AB;
+  --on-night-hi: #DCE9E1;
+  --on-leaf: #FFFFFF;
+}
+
+/* Sunlit glows for the light sections, built from whichever palette is active */
+:root {
+  --glow-hero:
+    radial-gradient(ellipse 55% 60% at 82% 18%, color-mix(in srgb, var(--citrus) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 8% 92%, color-mix(in srgb, var(--accent-3) 13%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 55% 55%, color-mix(in srgb, var(--leaf) 6%, transparent), transparent 70%),
+    var(--paper);
+  --glow-a:
+    radial-gradient(ellipse 50% 45% at 100% 0%, color-mix(in srgb, var(--accent-3) 11%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 0% 100%, color-mix(in srgb, var(--citrus) 10%, transparent), transparent 70%),
+    var(--paper);
+  --glow-b:
+    radial-gradient(ellipse 50% 45% at 0% 0%, color-mix(in srgb, var(--leaf) 9%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 50% at 100% 100%, color-mix(in srgb, var(--accent-4) 10%, transparent), transparent 70%),
+    var(--paper);
+}
+
 html {
   scroll-behavior: smooth;
-  background: #F7F4EC;
+  background: var(--paper);
+  transition: background-color 0.3s ease;
 }
 
 body {
   font-family: 'EB Garamond', Georgia, serif;
   line-height: 1.5;
-  color: #363636;
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -23,12 +132,12 @@ a {
 }
 
 ::selection {
-  background: rgba(245, 143, 31, 0.28);
+  background: color-mix(in srgb, var(--citrus) 28%, transparent);
   color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid #F58F1F;
+  outline: 2px solid var(--citrus);
   outline-offset: 3px;
 }
 
@@ -43,7 +152,7 @@ a {
 
 /* Writing modal (native <dialog>) */
 .writing-dialog::backdrop {
-  background: rgba(38, 34, 30, 0.78);
+  background: color-mix(in srgb, var(--night) 78%, transparent);
   backdrop-filter: blur(2px);
 }
 .writing-dialog[open] {

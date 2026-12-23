@@ -10,10 +10,10 @@ import jakazi from '../media/jakazi.webp';
 import dataDrive from '../media/dataarive.webp';
 
 /* ─── Palette ──────────────────────────────────────────────────────────────
-   Basalt Black  #363636   Leaf Green  #457534
-   Sea Grey      #7D8285   Tangerine   #F58F1F
+   Basalt Black  var(--ink)   Leaf Green  var(--leaf)
+   Sea Grey      var(--stone)   Tangerine   var(--citrus)
    ────────────────────────────────────────────────────────────────────── */
-const ACCENTS = ['#457534', '#F58F1F', '#7D8285', '#363636'];
+const ACCENTS = ['var(--leaf)', 'var(--citrus)', 'var(--accent-3)', 'var(--accent-4)'];
 
 interface Project {
   title: string;
@@ -156,7 +156,7 @@ const LeafBorder = () => {
     >
       <motion.path
         d="M0,2 C 200,30 400,-10 600,10 C 800,28 1000,-6 1200,12 C 1300,20 1350,4 1400,10"
-        fill="none" stroke="#457534" strokeWidth={1.2}
+        fill="none" stroke="var(--leaf)" strokeWidth={1.2}
         initial={{ pathLength: 0, opacity: 0 }}
         whileInView={{ pathLength: 1, opacity: 0.4 }}
         viewport={{ once: true }}
@@ -170,7 +170,7 @@ const LeafBorder = () => {
             key={i}
             d={up ? `M${x},14 C ${x + 8},2 ${x + 22},2 ${x + 26},10 C ${x + 16},12 ${x + 6},14 ${x},14 Z`
                   : `M${x},8 C ${x + 8},20 ${x + 22},20 ${x + 26},12 C ${x + 16},10 ${x + 6},8 ${x},8 Z`}
-            fill="none" stroke="#457534" strokeWidth={1}
+            fill="none" stroke="var(--leaf)" strokeWidth={1}
             initial={{ pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 0.5 }}
             viewport={{ once: true }}
@@ -228,25 +228,25 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
     top: '50%', transform: 'translateY(-50%)',
     width: isMobile ? '38px' : '44px', height: isMobile ? '38px' : '44px',
     borderRadius: '50%',
-    background: '#26221E',
-    border: '1px solid #7D8285',
+    background: 'var(--night)',
+    border: '1px solid var(--stone)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     cursor: 'pointer', zIndex: 10, transition: 'border-color 0.2s, color 0.2s',
     opacity: show ? 1 : 0.25,
     pointerEvents: show ? 'auto' : 'none',
-    color: '#F2EFE9',
+    color: 'var(--on-night)',
   });
 
   return (
     <div className="relative max-w-6xl mx-auto">
       <button onClick={() => scroll(-1)} style={arrowStyle(showLeftArrow, 'left')} aria-label="Scroll left"
-        onMouseEnter={e => { e.currentTarget.style.borderColor = '#457534'; e.currentTarget.style.color = '#457534'; }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = '#7D8285'; e.currentTarget.style.color = '#F2EFE9'; }}>
+        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--leaf)'; e.currentTarget.style.color = 'var(--leaf)'; }}
+        onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--stone)'; e.currentTarget.style.color = 'var(--on-night)'; }}>
         <FaChevronLeft style={{ fontSize: isMobile ? '13px' : '15px' }} />
       </button>
       <button onClick={() => scroll(1)} style={arrowStyle(showRightArrow, 'right')} aria-label="Scroll right"
-        onMouseEnter={e => { e.currentTarget.style.borderColor = '#457534'; e.currentTarget.style.color = '#457534'; }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = '#7D8285'; e.currentTarget.style.color = '#F2EFE9'; }}>
+        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--leaf)'; e.currentTarget.style.color = 'var(--leaf)'; }}
+        onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--stone)'; e.currentTarget.style.color = 'var(--on-night)'; }}>
         <FaChevronRight style={{ fontSize: isMobile ? '13px' : '15px' }} />
       </button>
 
@@ -266,9 +266,9 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
               transition={{ delay: index * 0.08 }}
               style={{
                 width: `${cardWidth}px`, flexShrink: 0,
-                background: '#FFFDF8',
+                background: 'var(--card)',
                 borderRadius: '12px',
-                border: '1px solid #363636',
+                border: '1px solid var(--ink)',
                 transition: 'transform 0.3s ease, box-shadow 0.3s ease',
                 position: 'relative',
                 overflow: 'hidden',
@@ -283,8 +283,8 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
               <div style={{
                 position: 'relative',
                 overflow: 'hidden',
-                background: '#EFEAE0',
-                borderBottom: '1px solid #363636',
+                background: 'var(--card-2)',
+                borderBottom: '1px solid var(--ink)',
               }}>
                 <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" decoding="async" style={{
                   display: 'block', 
@@ -318,15 +318,15 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                   <h3 style={{
                     fontFamily: "'Cormorant Garamond', Georgia, serif",
                     fontSize: isMobile ? '1.15rem' : (isFeatured ? '1.35rem' : '1.25rem'),
-                    fontWeight: 600, color: '#363636', margin: 0, lineHeight: 1.25,
+                    fontWeight: 600, color: 'var(--ink)', margin: 0, lineHeight: 1.25,
                   }}>
                     {project.title}
                   </h3>
                   {project.role && (
                     <span style={{
-                      background: `${accent}15`,
+                      background: `color-mix(in srgb, ${accent} 8%, transparent)`,
                       border: `1px solid ${accent}`,
-                      color: accent,
+                      color: `color-mix(in srgb, ${accent} 58%, var(--ink))`,
                       padding: '0.2rem 0.8rem',
                       borderRadius: '20px',
                       fontSize: isMobile ? '0.65rem' : '0.7rem',
@@ -343,7 +343,7 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                 <div style={{ position: 'relative', marginBottom: '1rem' }}>
                   <p style={{
                     fontFamily: "'EB Garamond', Georgia, serif",
-                    color: '#5C5F61', lineHeight: 1.65,
+                    color: 'var(--ink-2)', lineHeight: 1.65,
                     fontSize: isMobile ? '0.85rem' : (isFeatured ? '0.92rem' : '0.9rem'),
                     display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',
                     margin: 0,
@@ -356,7 +356,7 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                       background: 'none', border: 'none', padding: 0, cursor: 'pointer',
                       fontFamily: "'EB Garamond', Georgia, serif",
                       fontStyle: 'italic',
-                      color: accent,
+                      color: `color-mix(in srgb, ${accent} 58%, var(--ink))`,
                       fontSize: isMobile ? '0.8rem' : '0.85rem',
                       transition: 'opacity 0.2s',
                     }}
@@ -370,27 +370,27 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: isMobile ? '1rem' : '1.2rem' }}>
                   {project.tech.map(tech => (
                     <span key={tech} style={{
-                      background: '#F7F4EC',
-                      border: '1px solid #7D8285',
+                      background: 'var(--paper)',
+                      border: '1px solid var(--stone)',
                       padding: isMobile ? '0.15rem 0.6rem' : '0.2rem 0.7rem',
                       borderRadius: '4px',
                       fontSize: isMobile ? '0.65rem' : '0.7rem',
                       fontFamily: "'EB Garamond', Georgia, serif",
-                      color: '#7D8285',
+                      color: 'var(--stone)',
                     }}>
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div style={{ height: '1px', background: '#363636', opacity: 0.1, marginBottom: isMobile ? '0.8rem' : '1rem' }} />
+                <div style={{ height: '1px', background: 'var(--ink)', opacity: 0.1, marginBottom: isMobile ? '0.8rem' : '1rem' }} />
 
                 <div style={{ display: 'flex', gap: isMobile ? '0.85rem' : '1.25rem', flexWrap: isMobile ? 'wrap' : 'nowrap', alignItems: 'center' }}>
                   {project.liveLink && (
                     <a href={project.liveLink} target="_blank" rel="noopener noreferrer"
                       style={{ 
                         display: 'flex', alignItems: 'center', gap: '6px', 
-                        color: accent, textDecoration: 'none', 
+                        color: `color-mix(in srgb, ${accent} 58%, var(--ink))`, textDecoration: 'none', 
                         fontFamily: "'EB Garamond', Georgia, serif", 
                         fontSize: isMobile ? '0.82rem' : '0.9rem',
                         transition: 'opacity 0.2s',
@@ -405,7 +405,7 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                     <a href={project.demoVideo} target="_blank" rel="noopener noreferrer"
                       style={{ 
                         display: 'flex', alignItems: 'center', gap: '6px', 
-                        color: accent, textDecoration: 'none', 
+                        color: `color-mix(in srgb, ${accent} 58%, var(--ink))`, textDecoration: 'none', 
                         fontFamily: "'EB Garamond', Georgia, serif", 
                         fontSize: isMobile ? '0.82rem' : '0.9rem',
                         transition: 'opacity 0.2s',
@@ -420,7 +420,7 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                     <a href={project.codeLink} target="_blank" rel="noopener noreferrer"
                       style={{
                         display: 'flex', alignItems: 'center', gap: '6px',
-                        color: '#7D8285', textDecoration: 'none',
+                        color: 'var(--stone)', textDecoration: 'none',
                         fontFamily: "'EB Garamond', Georgia, serif",
                         fontSize: isMobile ? '0.82rem' : '0.9rem',
                         transition: 'opacity 0.2s',
@@ -434,7 +434,7 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                     <a href="#contact" title="Private repository: code walkthrough available on request"
                       style={{
                         display: 'flex', alignItems: 'center', gap: '6px',
-                        color: '#7D8285', textDecoration: 'none',
+                        color: 'var(--stone)', textDecoration: 'none',
                         fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic',
                         fontSize: isMobile ? '0.8rem' : '0.85rem',
                         transition: 'opacity 0.2s', whiteSpace: 'nowrap',
@@ -455,36 +455,36 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
       {/* Project detail modal */}
       {selectedProject && (
         <div className="fixed inset-0 flex items-center justify-center z-50 p-4"
-          style={{ background: 'rgba(38,34,30,0.85)' }}
+          style={{ background: 'color-mix(in srgb, var(--night) 85%, transparent)' }}
           onClick={() => setSelectedProject(null)}
         >
           <div onClick={e => e.stopPropagation()} style={{
             width: '100%', maxWidth: '760px', padding: '32px',
-            background: '#F7F4EC', border: '1px solid #363636',
+            background: 'var(--paper)', border: '1px solid var(--ink)',
             maxHeight: '86vh', overflowY: 'auto',
             borderRadius: '12px',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', marginBottom: '16px' }}>
               <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
-                <img src={selectedProject.image} alt={selectedProject.title} style={{ width: 100, height: 68, objectFit: 'cover', border: '1px solid #363636', borderRadius: '4px' }} />
+                <img src={selectedProject.image} alt={selectedProject.title} style={{ width: 100, height: 68, objectFit: 'cover', border: '1px solid var(--ink)', borderRadius: '4px' }} />
                 <div>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", margin: 0, fontSize: '1.6rem', fontWeight: 600, color: '#363636' }}>
+                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", margin: 0, fontSize: '1.6rem', fontWeight: 600, color: 'var(--ink)' }}>
                     {selectedProject.title}
                   </h3>
-                  <div style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '0.95rem', color: '#457534', marginTop: 4 }}>
+                  <div style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '0.95rem', color: 'var(--leaf)', marginTop: 4 }}>
                     {selectedProject.role} · {selectedProject.year}
                   </div>
-                  <div style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '0.95rem', color: '#7D8285', marginTop: 2 }}>
+                  <div style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '0.95rem', color: 'var(--stone)', marginTop: 2 }}>
                     {selectedProject.tech.join(' · ')}
                   </div>
                 </div>
               </div>
-              <button onClick={() => setSelectedProject(null)} style={{ background: 'transparent', border: 'none', color: '#7D8285', cursor: 'pointer', fontSize: 16, fontFamily: "'EB Garamond', Georgia, serif" }}>
+              <button onClick={() => setSelectedProject(null)} style={{ background: 'transparent', border: 'none', color: 'var(--stone)', cursor: 'pointer', fontSize: 16, fontFamily: "'EB Garamond', Georgia, serif" }}>
                 Close
               </button>
             </div>
 
-            <p style={{ fontFamily: "'EB Garamond', Georgia, serif", color: '#363636', lineHeight: 1.75, fontSize: '18px', marginBottom: 14 }}>
+            <p style={{ fontFamily: "'EB Garamond', Georgia, serif", color: 'var(--ink)', lineHeight: 1.75, fontSize: '18px', marginBottom: 14 }}>
               {selectedProject.description}
             </p>
 
@@ -492,9 +492,9 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
               {selectedProject.points.map(point => (
                 <li key={point} style={{
                   display: 'grid', gridTemplateColumns: '14px 1fr', gap: 8,
-                  fontFamily: "'EB Garamond', Georgia, serif", color: '#5C5F61', lineHeight: 1.65, fontSize: '16.5px',
+                  fontFamily: "'EB Garamond', Georgia, serif", color: 'var(--ink-2)', lineHeight: 1.65, fontSize: '16.5px',
                 }}>
-                  <span aria-hidden style={{ color: '#F58F1F' }}>❧</span>
+                  <span aria-hidden style={{ color: 'var(--citrus)' }}>❧</span>
                   <span>{point}</span>
                 </li>
               ))}
@@ -502,16 +502,16 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
 
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic' }}>
               {selectedProject.liveLink && (
-                <a href={selectedProject.liveLink} target="_blank" rel="noopener noreferrer" style={{ color: '#457534', textDecoration: 'none' }}>Visit live →</a>
+                <a href={selectedProject.liveLink} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--leaf)', textDecoration: 'none' }}>Visit live →</a>
               )}
               {selectedProject.demoVideo && (
-                <a href={selectedProject.demoVideo} target="_blank" rel="noopener noreferrer" style={{ color: '#F58F1F', textDecoration: 'none' }}>Watch demo →</a>
+                <a href={selectedProject.demoVideo} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--citrus)', textDecoration: 'none' }}>Watch demo →</a>
               )}
               {selectedProject.codeLink && (
-                <a href={selectedProject.codeLink} target="_blank" rel="noopener noreferrer" style={{ color: '#7D8285', textDecoration: 'none' }}>View code →</a>
+                <a href={selectedProject.codeLink} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--stone)', textDecoration: 'none' }}>View code →</a>
               )}
               {!selectedProject.codeLink && selectedProject.isPrivate && (
-                <a href="#contact" onClick={() => setSelectedProject(null)} style={{ color: '#7D8285', textDecoration: 'none' }}>
+                <a href="#contact" onClick={() => setSelectedProject(null)} style={{ color: 'var(--stone)', textDecoration: 'none' }}>
                   Private repository: ask me for a code walkthrough →
                 </a>
               )}
@@ -521,7 +521,7 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
       )}
 
       {isMobile && (
-        <p style={{ textAlign: 'center', color: '#7D8285', fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '14px', marginTop: '14px' }}>
+        <p style={{ textAlign: 'center', color: 'var(--stone)', fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '14px', marginTop: '14px' }}>
           ← Scroll or swipe →
         </p>
       )}
@@ -549,7 +549,7 @@ const Projects = () => {
     <section
       id="projects"
       className="py-20 md:py-24 px-4 relative overflow-hidden"
-      style={{ background: '#26221E' }}
+      style={{ background: 'var(--night)' }}
     >
       <LeafBorder />
 
@@ -565,18 +565,18 @@ const Projects = () => {
         >
           <p style={{
             fontFamily: "'EB Garamond', Georgia, serif",
-            fontStyle: 'italic', fontSize: '17px', color: '#8FBB6E', marginBottom: '10px',
+            fontStyle: 'italic', fontSize: '17px', color: 'var(--leaf-soft)', marginBottom: '10px',
           }}>
             A selection of the work
           </p>
           <h2 style={{
             fontFamily: "'Cormorant Garamond', Georgia, serif",
             fontSize: 'clamp(2.2rem, 4.5vw, 3.2rem)', fontWeight: 500,
-            color: '#F2EFE9', marginBottom: '10px', letterSpacing: '-0.01em',
+            color: 'var(--on-night)', marginBottom: '10px', letterSpacing: '-0.01em',
           }}>
-            Featured work<span style={{ color: '#F58F1F' }}>.</span>
+            Featured work<span style={{ color: 'var(--citrus)' }}>.</span>
           </h2>
-          <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '18px', color: '#7D8285' }}>
+          <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '18px', color: 'var(--stone)' }}>
             Full-stack projects, built end to end
           </p>
         </motion.div>
@@ -591,15 +591,15 @@ const Projects = () => {
           transition={{ delay: 0.15 }}
           style={{ marginTop: '88px' }}
         >
-          <div style={{ height: '1px', maxWidth: '340px', margin: '0 auto 40px', background: '#7D8285', opacity: 0.3 }} />
+          <div style={{ height: '1px', maxWidth: '340px', margin: '0 auto 40px', background: 'var(--stone)', opacity: 0.3 }} />
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginBottom: '10px' }}>
-            <FaWordpress style={{ color: '#8FBB6E', fontSize: '19px' }} />
-            <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '22px', fontWeight: 600, color: '#F2EFE9' }}>
+            <FaWordpress style={{ color: 'var(--leaf-soft)', fontSize: '19px' }} />
+            <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '22px', fontWeight: 600, color: 'var(--on-night)' }}>
               WordPress and CMS
             </h3>
           </div>
-          <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', color: '#7D8285', fontSize: '16px', maxWidth: '420px', margin: '0 auto 36px' }}>
+          <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', color: 'var(--stone)', fontSize: '16px', maxWidth: '420px', margin: '0 auto 36px' }}>
             Client work under NDA. Here's a glimpse of what I delivered.
           </p>
 
@@ -620,29 +620,29 @@ const Projects = () => {
                   whileHover={{ y: -3 }}
                   style={{
                     padding: '22px 16px',
-                    border: '1px solid #7D8285',
+                    border: '1px solid var(--stone)',
                     borderRadius: '8px',
-                    background: 'rgba(247,244,236,0.05)',
+                    background: 'color-mix(in srgb, var(--paper) 5%, transparent)',
                     textAlign: 'center',
                     transition: 'box-shadow 0.2s ease, background 0.2s ease',
                   }}
                   onMouseEnter={e => { 
                     e.currentTarget.style.boxShadow = `4px 4px 0 ${accent}`;
-                    e.currentTarget.style.background = 'rgba(247,244,236,0.12)';
+                    e.currentTarget.style.background = 'color-mix(in srgb, var(--paper) 12%, transparent)';
                   }}
                   onMouseLeave={e => { 
                     e.currentTarget.style.boxShadow = 'none';
-                    e.currentTarget.style.background = 'rgba(247,244,236,0.05)';
+                    e.currentTarget.style.background = 'color-mix(in srgb, var(--paper) 5%, transparent)';
                   }}
                 >
                   <item.icon style={{ color: accent, fontSize: '21px', margin: '0 auto 12px', display: 'block' }} />
                   <h4 style={{
                     fontFamily: "'Cormorant Garamond', Georgia, serif",
-                    fontSize: '15px', fontWeight: 600, color: '#F2EFE9', marginBottom: '6px',
+                    fontSize: '15px', fontWeight: 600, color: 'var(--on-night)', marginBottom: '6px',
                   }}>
                     {item.label}
                   </h4>
-                  <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '13px', color: '#C9C5BD', lineHeight: '1.55' }}>
+                  <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '13px', color: 'var(--on-night-2)', lineHeight: '1.55' }}>
                     {item.desc}
                   </p>
                 </motion.div>

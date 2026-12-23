@@ -13,34 +13,34 @@ const sections: { id: string; label: string; bgType: BgType }[] = [
 ];
 
 // Jeju Volcanic Palette
-// Basalt Black: #363636
-// Leaf Green:   #457534
-// Sea Grey:     #7D8285
-// Tangerine:    #F58F1F
+// Basalt Black: var(--ink)
+// Leaf Green:   var(--leaf)
+// Sea Grey:     var(--stone)
+// Tangerine:    var(--citrus)
 
 const colors = {
   light: {
-    active:      '#363636',
-    inactive:    '#7D8285',
-    hover:       '#457534',
-    dot:         '#457534',
-    dotGlow:     '0 0 0 3px rgba(69,117,52,0.15), 0 0 12px rgba(245,143,31,0.35)',
-    dotInactive: '#7D8285',
-    track:       'linear-gradient(to bottom, transparent, rgba(69,117,52,0.35), rgba(245,143,31,0.2), transparent)',
-    dash:        '#F58F1F',
-    dashGlow:    'rgba(245,143,31,0.35)',
+    active:      'var(--ink)',
+    inactive:    'var(--stone)',
+    hover:       'var(--leaf)',
+    dot:         'var(--leaf)',
+    dotGlow:     '0 0 0 3px color-mix(in srgb, var(--leaf) 15%, transparent), 0 0 12px color-mix(in srgb, var(--citrus) 35%, transparent)',
+    dotInactive: 'var(--stone)',
+    track:       'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--leaf) 35%, transparent), color-mix(in srgb, var(--citrus) 20%, transparent), transparent)',
+    dash:        'var(--citrus)',
+    dashGlow:    'color-mix(in srgb, var(--citrus) 35%, transparent)',
     textShadow:  'none',
   },
   dark: {
-    active:      '#F58F1F',
-    inactive:    '#7D8285',
-    hover:       '#457534',
-    dot:         '#F58F1F',
-    dotGlow:     '0 0 0 3px rgba(245,143,31,0.2), 0 0 16px rgba(245,143,31,0.4)',
-    dotInactive: '#7D8285',
-    track:       'linear-gradient(to bottom, transparent, rgba(69,117,52,0.3), rgba(245,143,31,0.15), transparent)',
-    dash:        '#457534',
-    dashGlow:    'rgba(69,117,52,0.35)',
+    active:      'var(--citrus)',
+    inactive:    'var(--stone)',
+    hover:       'var(--leaf)',
+    dot:         'var(--citrus)',
+    dotGlow:     '0 0 0 3px color-mix(in srgb, var(--citrus) 20%, transparent), 0 0 16px color-mix(in srgb, var(--citrus) 40%, transparent)',
+    dotInactive: 'var(--stone)',
+    track:       'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--leaf) 30%, transparent), color-mix(in srgb, var(--citrus) 15%, transparent), transparent)',
+    dash:        'var(--leaf)',
+    dashGlow:    'color-mix(in srgb, var(--leaf) 35%, transparent)',
     textShadow:  '0 1px 2px rgba(0,0,0,0.3)',
   },
 };
@@ -95,7 +95,7 @@ function Navbar() {
           style={{
             position: 'absolute', left: '-1px',
             width: '9px', height: '9px', borderRadius: '50%',
-            background: 'radial-gradient(circle at 30% 30%, #F58F1F, #457534)',
+            background: 'radial-gradient(circle at 30% 30%, var(--citrus), var(--leaf))',
             boxShadow: c.dotGlow,
             transition: 'box-shadow 0.35s ease',
           }}
