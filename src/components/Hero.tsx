@@ -178,7 +178,7 @@ const Hero = () => {
             letterSpacing: '0.01em',
           }}
         >
-          Open to systems engineering, software architecture and full-stack roles, remote or contract.
+          Open to all systems engineering, software architecture and full-stack roles.
         </motion.p>
 
         {/* name basalt black with a tangerine period, a small deliberate mark */}
