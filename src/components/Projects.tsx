@@ -1,13 +1,17 @@
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt, FaGithub, FaVideo, FaChevronLeft, FaChevronRight, FaWordpress, FaShoppingCart, FaPaintBrush, FaBolt, FaCogs } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub, FaVideo, FaChevronLeft, FaChevronRight, FaWordpress, FaShoppingCart, FaPaintBrush, FaBolt, FaCogs, FaLock } from 'react-icons/fa';
 import { useRef, useState, useEffect } from 'react';
-import taskManager from '../media/task-manager.png';
-import nexus from '../media/nexus.jpg';
-import nv from '../media/nv.png';
-import discoverGolf from '../media/discover_golf.png';
-import vegrid from '../media/Vegrid.png';
-import rafiki from '../media/RafikiMarine.png';
-import jakazi from '../media/jakazi.png';
+import taskManager from '../media/task-manager.webp';
+import nexus from '../media/nexus.webp';
+import nv from '../media/nv.webp';
+import discoverGolf from '../media/discover_golf.webp';
+import vegrid from '../media/Vegrid.webp';
+import rafiki from '../media/RafikiMarine.webp';
+import jakazi from '../media/jakazi.webp';
+import dataDrive from '../media/dataarive.webp';
+import atlas from '../media/atlas_home.webp';
+import evergreen from '../media/evergreen_home.webp';
+import darasani from '../media/darasani_one.webp';
 
 /* ─── Palette ──────────────────────────────────────────────────────────────
    Basalt Black  #363636   Leaf Green  #457534
@@ -15,86 +19,193 @@ import jakazi from '../media/jakazi.png';
    ────────────────────────────────────────────────────────────────────── */
 const ACCENTS = ['#457534', '#F58F1F', '#7D8285', '#363636'];
 
-const featuredProjects = [
-  {
-    title: "Jakazi App",
-    description: "A Kenyan staffing platform that connects households with verified domestic workers through identity verification, background screening, reviews, and a transparent hiring process.",
-    tech: ["React", "TypeScript", "WebSockets", "Node.js", "Prisma", "JWT Authentication", "Multi-user Interfaces"],
-    codeLink: "https://github.com/Mugishaa77/mjakazi",
-    image: jakazi,
-    liveLink: "https://mjakazi.vercel.app/",
-    role: "Full stack",
-
-  },
-  {
-    title: "Rafiki Marine Life Ltd",
-    description: "Built a responsive Next.js website for Rafiki Marine, featuring a premium marine life showcase, species catalog, inquiry system, multilingual translation support, and conservation-focused storytelling experience.",
-    tech: ["Next.js", "TypeScript", "TailwindCSS", "SEO and content", "LCP Web Vitals"],
-    codeLink: "https://github.com/Mugishaa77/rafiki-marine",
-    image: rafiki,
-    liveLink: "https://rafikimarinelife.com/",
-    role: "Full stack",
-  },
-  {
-    title: "VeGrid",
-    description: "A Solar-as-a-Service energy management platform for smart grids, real-time monitoring, predictive analytics, and optimization of energy distribution.",
-    tech: ["Django", "Docker", "Microservices", "JWT Authentication", "Multi-user Interfaces", "PostgreSQL", "Celery", "Redis", "WebSockets"],
-    image: vegrid,
-    codeLink: "https://github.com/Vegrid",
-    liveLink: "https://www.vegrid.co.ke/",
-    role: "Full stack",
-  },
-  {
-    title: "Discover Golf",
-    description: "Online presence for a golf platform for children and other interested parties.",
-    tech: ["React", "TypeScript", "SEO and content"],
-    image: discoverGolf,
-    demoVideo: "https://www.loom.com/share/60a1a812655a4bbdaf563a3087c2d0d6",
-    codeLink: "https://github.com/Mugishaa77/discover-golf",
-    liveLink: "https://discovergolf.net/",
-    role: "Full stack",
-  },
-  {
-    title: "Nairobi Verified",
-    description: "Online digital directory for verified Nairobi businesses.",
-    tech: ["React", "TypeScript", "WebSockets", "Node.js", "SEO and content"],
-    image: nv,
-    demoVideo: "https://www.loom.com/share/3408e48b28d04c1cb5a49ed7a7a3f017",
-    codeLink: "https://github.com/Sikos-Marketing-Developer-Team",
-    liveLink: "https://nairobiverified.co.ke/",
-    role: "Full stack",
-  },
-  {
-    title: "Task Management Platform",
-    description: "Real-time collaborative task management with advanced synchronization.",
-    tech: ["React", "TypeScript", "WebSockets", "Node.js"],
-    image: taskManager,
-    demoVideo: "https://www.loom.com/share/ccea7350b9ab46129bebdbb19b897dde?sid=73e43d52-004d-437c-aca8-7eee19a5219d",
-    codeLink: "https://github.com/Mugishaa77/task-manager",
-    liveLink: "https://task-manager-swart-two.vercel.app/",
-    role: "Full stack",
-  },
-  {
-    title: "React Native Mobile App",
-    description: "React Native social feed with real-time updates and smooth animations.",
-    tech: ["React Native", "TypeScript", "Firebase", "Redux"],
-    image: nexus,
-    demoVideo: "https://www.loom.com/share/7bdb073e614a4301ae46d6e40ec9cf1f?sid=005c2509-7072-43e0-934e-13bc02b79e42",
-    codeLink: "https://github.com/Mugishaa77/alx-project-nexus",
-    role: "Full stack",
-  },
-];
-
 interface Project {
   title: string;
+  /** short badge: what my part was */
+  role: string;
+  year: string;
   description: string;
+  /** highlights shown in the detail modal */
+  points: string[];
   tech: string[];
   image: string;
   liveLink?: string;
   codeLink?: string;
   demoVideo?: string;
-  role?: string;
+  /** the repo is private: offer a walkthrough instead of a dead link */
+  isPrivate?: boolean;
 }
+
+const featuredProjects: Project[] = [
+  {
+    title: "JaKazi",
+    role: "Founder-engineer",
+    year: "2026",
+    description: "A two-sided marketplace connecting Kenyan households with verified domestic workers, on the web and Android. Built solo, end to end.",
+    points: [
+      "Next.js 16 App Router with Server Actions, NextAuth v5 and Prisma 7 on PostgreSQL. A 16-model schema covers profiles, verification documents, shortlists, contact requests, messages, reviews, reports and blocks.",
+      "Government ID and police-clearance verification with an admin review console, an audit trail in Nairobi time, and access-controlled document and photo routes.",
+      "WhatsApp-style messaging with clear read and unread state, and one notification service that sends Web Push and email and updates open pages live.",
+      "A signed Android app (Trusted Web Activity) that updates with every web deploy, alongside the PWA, reporting and blocking with a right to reply, DB-backed rate limiting and private phone numbers.",
+    ],
+    tech: ["Next.js 16", "TypeScript", "NextAuth", "Prisma", "PostgreSQL", "Web Push", "Android"],
+    image: jakazi,
+    liveLink: "https://mjakazi.vercel.app/",
+    isPrivate: true,
+  },
+  {
+    title: "VeGrid",
+    role: "Lead engineer",
+    year: "2026",
+    description: "A Solar-as-a-Service platform: real-time inverter monitoring, the full installation workflow, billing and M-Pesa, across seven portals and three Android apps.",
+    points: [
+      "I'm the #1 of 7 contributors (391 commits, 74 of 116 merged PRs) on a multi-role Django platform built on an 83-model domain.",
+      "Celery jobs pull PV, battery, grid and load data from the DeyeCloud and Solis APIs every minute, check alerts every 10 minutes and build daily and monthly reports. Time-series data sits in a dedicated PostgreSQL database behind a Django router.",
+      "Applications, site surveys and load calculations, RFQs, automated quotations, work orders, incidents, invoicing and M-Pesa payments, all as clean state transitions.",
+      "Three Capacitor Android apps and a WebRTC call centre: customers and partners call support in-app, calls are logged with call-backs, and accepting one opens a pre-filled incident.",
+      "GitHub Actions CI with Postgres and Redis service containers, SSH deploys, and Trivy and Gitleaks scans.",
+    ],
+    tech: ["Django", "Celery", "Redis", "PostgreSQL", "Docker", "Capacitor", "WebRTC"],
+    image: vegrid,
+    liveLink: "https://www.vegrid.co.ke/",
+    isPrivate: true,
+  },
+  {
+    title: "Rafiki Marine Life",
+    role: "Client",
+    year: "2026",
+    description: "A premium species catalogue and inquiry platform for a Mombasa aquarium and marine exporter, with its own admin CMS.",
+    points: [
+      "Next.js 16 with Server Components and Turbopack, Tailwind v4, React Hook Form and Zod, and Swiper galleries.",
+      "An admin CMS for categories and products on Postgres, with migration endpoints and protected server actions.",
+      "A scripted media pipeline: bulk Cloudinary upload, image mapping and hero-video optimisation. JSON-LD, sitemaps, multilingual support and Resend email.",
+    ],
+    tech: ["Next.js 16", "Tailwind v4", "PostgreSQL", "Cloudinary", "Zod", "SEO"],
+    image: rafiki,
+    liveLink: "https://rafikimarinelife.com/",
+    isPrivate: true,
+  },
+  {
+    title: "Nairobi Verified",
+    role: "#1 of 4 contributors",
+    year: "2025",
+    description: "A verified-merchant marketplace with a Node/Express and MongoDB API, merchant verification, and a separate admin app.",
+    points: [
+      "A REST API with 14 route modules and 10 models: auth, merchants, products, cart, orders, reviews, favourites, flash sales, addresses and settings.",
+      "Merchant verification with document, logo and gallery uploads and admin approval. Passport local and Google OAuth, JWT, Helmet, rate limiting and validation.",
+      "An admin SPA in React with shadcn/ui, TanStack Query and Table and Recharts. Jest and Sinon tests with coverage reporting.",
+    ],
+    tech: ["Node.js", "Express", "MongoDB", "Passport", "React", "Jest"],
+    image: nv,
+    demoVideo: "https://www.loom.com/share/3408e48b28d04c1cb5a49ed7a7a3f017",
+    liveLink: "https://nairobiverified.co.ke/",
+    isPrivate: true,
+  },
+  {
+    title: "DataDrive Dashboard",
+    role: "Lead engineer",
+    year: "2024 – 2025",
+    description: "The customer dashboard for a fleet and logistics data SaaS, in React and TypeScript on a Django REST API.",
+    points: [
+      "I wrote 111 of the dashboard's 129 commits (86%), plus 38 commits on the company website.",
+      "A multi-step onboarding engine for individual, business and enterprise accounts, with shared state, per-step validation and reset logic.",
+      "Deliveries, payments, invoices, profile and settings screens, accessible form primitives on Radix UI, and documentation of the component architecture.",
+    ],
+    tech: ["React", "TypeScript", "Vite", "Radix UI", "React Router"],
+    image: dataDrive,
+    isPrivate: true,
+  },
+  {
+    title: "Discover Golf",
+    role: "Client",
+    year: "2026",
+    description: "A fast, friendly site for a junior golf programme, built with React 19, TypeScript and the React Compiler.",
+    points: [
+      "React 19, TypeScript and Vite, using the React Compiler.",
+      "Content and SEO set up for families and partners looking for the programme.",
+    ],
+    tech: ["React 19", "TypeScript", "Vite", "SEO"],
+    image: discoverGolf,
+    demoVideo: "https://www.loom.com/share/60a1a812655a4bbdaf563a3087c2d0d6",
+    liveLink: "https://discovergolf.net/",
+    isPrivate: true,
+  },
+  {
+    title: "Task Management System",
+    role: "Full stack",
+    year: "2025",
+    description: "A decoupled Next.js frontend and Express API on PostgreSQL and Prisma, with JWT auth and optimistic UI.",
+    points: [
+      "JWT auth with bcrypt, Zod-validated routes and auth middleware.",
+      "Full task CRUD with status filters and date sorting, and optimistic UI updates.",
+      "A Dockerised backend.",
+    ],
+    tech: ["Next.js", "TypeScript", "Express", "Prisma", "PostgreSQL", "Docker"],
+    image: taskManager,
+    demoVideo: "https://www.loom.com/share/ccea7350b9ab46129bebdbb19b897dde",
+    liveLink: "https://task-manager-swart-two.vercel.app/",
+    isPrivate: true,
+  },
+];
+
+const moreProjects: Project[] = [
+  {
+    title: "Project Nexus",
+    role: "ALX capstone",
+    year: "2025",
+    description: "A React Native (Expo) social feed on GraphQL, with infinite scroll and instant like, comment and share feedback.",
+    points: [
+      "Apollo Client queries with infinite scrolling and optimistic interactions.",
+      "React Navigation stacks and tabs, Reanimated transitions, and image picking.",
+    ],
+    tech: ["React Native", "Expo", "GraphQL", "Apollo", "Reanimated"],
+    image: nexus,
+    demoVideo: "https://www.loom.com/share/7bdb073e614a4301ae46d6e40ec9cf1f",
+    codeLink: "https://github.com/Mugishaa77/alx-project-nexus",
+  },
+  {
+    title: "Atlas Tea Brokers",
+    role: "Client",
+    year: "2023 – 2024",
+    description: "A tea-brokerage website with auction schedules, sale catalogues, monthly industry reports, and estate and factory directories.",
+    points: [
+      "Auction schedules and sale catalogues that buyers can browse by sale.",
+      "Monthly industry reports, plus estate and factory directories.",
+    ],
+    tech: ["React", "JavaScript", "CSS"],
+    image: atlas,
+    liveLink: "https://atlas-omega.vercel.app/",
+    codeLink: "https://github.com/Mugishaa77/atlas",
+  },
+  {
+    title: "Evergreen Farms",
+    role: "Full stack",
+    year: "2023",
+    description: "A multi-vendor agribusiness store linking farmers, grocers (mama mboga) and buyers. My first full-stack product.",
+    points: [
+      "React and Redux Toolkit frontend, with an Express, MongoDB, JWT and Joi API hosted on Railway.",
+      "A three-sided role model with Cloudinary media uploads.",
+    ],
+    tech: ["React", "Redux Toolkit", "Express", "MongoDB", "JWT"],
+    image: evergreen,
+    liveLink: "https://evergreen-farms-limited.vercel.app/",
+    codeLink: "https://github.com/Mugishaa77/evergreen-farms-limited",
+  },
+  {
+    title: "Darasani Hub",
+    role: "Two-person team",
+    year: "2024",
+    description: "The React frontend for an ed-tech organisation, built and maintained as a two-person team.",
+    points: [
+      "React frontend for an ed-tech organisation's public website.",
+      "Shared ownership of the codebase in a two-person team.",
+    ],
+    tech: ["React", "JavaScript", "CSS"],
+    image: darasani,
+    liveLink: "https://sal-darasani.vercel.app/",
+    codeLink: "https://github.com/Mugishaa77/sal-darasani",
+  },
+];
 
 /* ─── Trailing leaf sprig ────────────────────────────────────────────── */
 const LeafBorder = () => {
@@ -238,7 +349,7 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                 background: '#EFEAE0',
                 borderBottom: '1px solid #363636',
               }}>
-                <img src={project.image} alt={project.title} style={{
+                <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" decoding="async" style={{
                   display: 'block', 
                   width: '100%', 
                   height: 'auto',
@@ -368,19 +479,35 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                       <FaVideo style={{ fontSize: '11px' }} /><span>Demo</span>
                     </a>
                   )}
-                  <a href={project.codeLink} target="_blank" rel="noopener noreferrer"
-                    style={{ 
-                      display: 'flex', alignItems: 'center', gap: '6px', 
-                      color: '#7D8285', textDecoration: 'none', 
-                      fontFamily: "'EB Garamond', Georgia, serif", 
-                      fontSize: isMobile ? '0.82rem' : '0.9rem',
-                      transition: 'opacity 0.2s',
-                    }}
-                    onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
-                    onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-                  >
-                    <FaGithub style={{ fontSize: '13px' }} /><span>Code</span>
-                  </a>
+                  {project.codeLink ? (
+                    <a href={project.codeLink} target="_blank" rel="noopener noreferrer"
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '6px',
+                        color: '#7D8285', textDecoration: 'none',
+                        fontFamily: "'EB Garamond', Georgia, serif",
+                        fontSize: isMobile ? '0.82rem' : '0.9rem',
+                        transition: 'opacity 0.2s',
+                      }}
+                      onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
+                      onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                    >
+                      <FaGithub style={{ fontSize: '13px' }} /><span>Code</span>
+                    </a>
+                  ) : project.isPrivate && (
+                    <a href="#contact" title="Private repository: code walkthrough available on request"
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '6px',
+                        color: '#7D8285', textDecoration: 'none',
+                        fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic',
+                        fontSize: isMobile ? '0.8rem' : '0.85rem',
+                        transition: 'opacity 0.2s', whiteSpace: 'nowrap',
+                      }}
+                      onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
+                      onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                    >
+                      <FaLock style={{ fontSize: '10px' }} /><span>Private repo</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -407,7 +534,10 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
                   <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", margin: 0, fontSize: '1.6rem', fontWeight: 600, color: '#363636' }}>
                     {selectedProject.title}
                   </h3>
-                  <div style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '0.95rem', color: '#7D8285', marginTop: 6 }}>
+                  <div style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '0.95rem', color: '#457534', marginTop: 4 }}>
+                    {selectedProject.role} · {selectedProject.year}
+                  </div>
+                  <div style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', fontSize: '0.95rem', color: '#7D8285', marginTop: 2 }}>
                     {selectedProject.tech.join(' · ')}
                   </div>
                 </div>
@@ -417,9 +547,21 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
               </button>
             </div>
 
-            <p style={{ fontFamily: "'EB Garamond', Georgia, serif", color: '#5C5F61', lineHeight: 1.75, fontSize: '17px', marginBottom: 22 }}>
+            <p style={{ fontFamily: "'EB Garamond', Georgia, serif", color: '#363636', lineHeight: 1.75, fontSize: '18px', marginBottom: 14 }}>
               {selectedProject.description}
             </p>
+
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24, textAlign: 'left' }}>
+              {selectedProject.points.map(point => (
+                <li key={point} style={{
+                  display: 'grid', gridTemplateColumns: '14px 1fr', gap: 8,
+                  fontFamily: "'EB Garamond', Georgia, serif", color: '#5C5F61', lineHeight: 1.65, fontSize: '16.5px',
+                }}>
+                  <span aria-hidden style={{ color: '#F58F1F' }}>❧</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
 
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic' }}>
               {selectedProject.liveLink && (
@@ -430,6 +572,11 @@ const ProjectCarousel = ({ projects, isFeatured = true }: { projects: Project[];
               )}
               {selectedProject.codeLink && (
                 <a href={selectedProject.codeLink} target="_blank" rel="noopener noreferrer" style={{ color: '#7D8285', textDecoration: 'none' }}>View code →</a>
+              )}
+              {!selectedProject.codeLink && selectedProject.isPrivate && (
+                <a href="#contact" onClick={() => setSelectedProject(null)} style={{ color: '#7D8285', textDecoration: 'none' }}>
+                  Private repository: ask me for a code walkthrough →
+                </a>
               )}
             </div>
           </div>
@@ -499,6 +646,25 @@ const Projects = () => {
 
         <ProjectCarousel projects={featuredProjects} isFeatured={true} />
 
+        {/* Earlier and smaller builds */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          style={{ marginTop: '80px', marginBottom: '12px' }}
+        >
+          <div style={{ height: '1px', maxWidth: '340px', margin: '0 auto 36px', background: '#7D8285', opacity: 0.3 }} />
+          <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '26px', fontWeight: 600, color: '#F2EFE9' }}>
+            More builds
+          </h3>
+          <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', color: '#A9A59D', fontSize: '16px', marginTop: '6px' }}>
+            Earlier client sites, team work and learning projects, with open code
+          </p>
+        </motion.div>
+
+        <ProjectCarousel projects={moreProjects} isFeatured={false} />
+
         {/* WordPress section */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -516,7 +682,7 @@ const Projects = () => {
             </h3>
           </div>
           <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', color: '#7D8285', fontSize: '16px', maxWidth: '420px', margin: '0 auto 36px' }}>
-            Client work under NDA here's a glimpse of the solutions delivered.
+            Client work under NDA. Here's a glimpse of what I delivered.
           </p>
 
           <div style={{

@@ -70,7 +70,7 @@ const Contact = () => {
   const contactItems = [
     { icon: FaEnvelope,     label: 'Email',    value: 'sallywanga2016@gmail.com', href: 'mailto:sallywanga2016@gmail.com' },
     { icon: FaPhone,        label: 'Phone',    value: '+254 707 720 597',         href: 'tel:+254707720597' },
-    { icon: FaMapMarkerAlt, label: 'Location', value: 'Nairobi, Kenya',           href: undefined },
+    { icon: FaMapMarkerAlt, label: 'Location', value: 'Nairobi, Kenya · Remote (EAT, UTC+3)',           href: undefined },
   ];
 
   return (
@@ -94,7 +94,7 @@ const Contact = () => {
               border: `1px solid ${status === 'success' ? '#457534' : '#363636'}`,
             }}
           >
-            {status === 'success' ? "Message sent I'll be in touch soon." : "Something went wrong please try again."}
+            {status === 'success' ? "Message sent. I'll be in touch soon." : "Something went wrong. Please try again."}
           </motion.div>
         )}
       </AnimatePresence>

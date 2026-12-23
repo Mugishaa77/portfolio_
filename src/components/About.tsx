@@ -63,33 +63,60 @@ const About = () => {
               lineHeight: 1.75,
             }}>
               <p style={{ color: '#C9C5BD' }}>
-                I'm a <span style={{ color: '#8FBB6E', fontStyle: 'italic' }}>software engineer</span> who
-                works across systems and user interfaces from building scalable backends to crafting
-                polished, accessible frontends. I build websites and apps using modern React toolchains,
-                including{' '}
-                <span style={{
-                  color: '#D9D6D0',
-                  borderBottom: '1px solid #7D8285',
-                  paddingBottom: '1px',
-                }}>
+                I'm a <span style={{ color: '#8FBB6E', fontStyle: 'italic' }}>full-stack software engineer</span> in
+                Nairobi, working remotely. I build production software end to end, from Django and Celery
+                pipelines that poll solar inverters every minute to{' '}
+                <span style={{ color: '#D9D6D0', borderBottom: '1px solid #7D8285', paddingBottom: '1px' }}>
                   Next.js
                 </span>
-                {' '}and other React frameworks, with TypeScript and Tailwind CSS for predictable,
-                maintainable UIs.
+                {' '}platforms with verified, multi-role workflows and the Android apps people use in the field.
               </p>
 
               <p style={{ color: '#C9C5BD' }}>
-                On the systems side, I design scalable APIs and data models, optimise performance, and
-                work with deployment and observability tooling to keep things reliable. On the interface
-                side, I care about component architecture, accessibility, and the small interaction details
-                that make a product feel considered.
+                At <span style={{ color: '#D9D6D0' }}>VeGrid</span> I'm the lead contributor on an 83-model
+                energy platform serving customers, installers, distributors, dealers and financiers on web and
+                Android. Before that I led the dashboard at DataDrive Africa and was the top contributor on
+                Nairobi Verified's marketplace. In my own time I built{' '}
+                <span style={{ color: '#D9D6D0' }}>JaKazi</span>, a verified domestic-staffing marketplace.
               </p>
 
               <p style={{ color: '#C9C5BD' }}>
-                I value readable, well-tested code, clear documentation, and collaborative work. If you'd
-                like specific projects highlighted here or in my CV, I'm always happy to update it.
+                On the systems side I design schemas, background jobs, third-party integrations and auth. On
+                the interface side I care about component architecture, accessibility and the small interaction
+                details. I debug methodically, document what I build, review AI-generated code critically, and
+                write publicly about UI engineering.
               </p>
             </div>
+
+            {/* proof, in numbers */}
+            <dl className="grid grid-cols-2 md:grid-cols-4" style={{ gap: '14px', marginTop: '40px' }}>
+              {[
+                { n: '2,000+', l: 'commits authored since 2022' },
+                { n: '#1', l: 'contributor on 4 team codebases' },
+                { n: '86', l: "PRs merged on VeGrid's production repos" },
+                { n: '8+', l: 'live client products' },
+              ].map((s, i) => (
+                <motion.div
+                  key={s.l}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.15 + i * 0.08 }}
+                  style={{ borderTop: `1px solid ${i % 2 === 0 ? '#457534' : '#F58F1F'}`, paddingTop: '12px' }}
+                >
+                  <dt style={{
+                    fontFamily: "'Cormorant Garamond', Georgia, serif",
+                    fontSize: '2.2rem', fontWeight: 500, lineHeight: 1,
+                    color: i % 2 === 0 ? '#8FBB6E' : '#F58F1F',
+                  }}>
+                    {s.n}
+                  </dt>
+                  <dd style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '15px', color: '#A9A59D', marginTop: '6px', lineHeight: 1.4 }}>
+                    {s.l}
+                  </dd>
+                </motion.div>
+              ))}
+            </dl>
 
             {/* divider */}
             <div style={{
@@ -174,7 +201,7 @@ const About = () => {
               fontFamily: "'EB Garamond', Georgia, serif",
               color: '#5C5F61', marginBottom: '8px', fontSize: '16px', lineHeight: '1.65',
             }}>
-              You're about to download my CV it covers my experience, skills, and background in more detail.
+              You're about to download my CV. It covers my experience, skills and background in more detail.
             </p>
             <p style={{
               fontFamily: "'EB Garamond', Georgia, serif",

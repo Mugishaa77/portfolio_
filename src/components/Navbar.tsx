@@ -5,10 +5,12 @@ type BgType = 'light' | 'dark';
 
 const sections: { id: string; label: string; bgType: BgType }[] = [
   { id: 'hero',     label: 'Home',     bgType: 'light' },
-  { id: 'about',    label: 'About',    bgType: 'dark'  },
-  { id: 'skills',   label: 'Skills',   bgType: 'light' },
-  { id: 'projects', label: 'Projects', bgType: 'dark'  },
-  { id: 'contact',  label: 'Contact',  bgType: 'light' },
+  { id: 'about',      label: 'About',      bgType: 'dark'  },
+  { id: 'experience', label: 'Experience', bgType: 'light' },
+  { id: 'projects',   label: 'Projects',   bgType: 'dark'  },
+  { id: 'skills',     label: 'Skills',     bgType: 'light' },
+  { id: 'writing',    label: 'Writing',    bgType: 'dark'  },
+  { id: 'contact',    label: 'Contact',    bgType: 'light' },
 ];
 
 // Jeju Volcanic Palette
@@ -139,7 +141,8 @@ function Navbar() {
                 display: 'inline-block',
               }} />
 
-              <span style={{
+              {/* labels only from md up: on phones they would sit over the text */}
+              <span className="sr-only md:not-sr-only" style={{
                 opacity: isActive ? 1 : isHovered ? 0.8 : 0.45,
                 transition: 'opacity 0.2s',
               }}>
@@ -150,13 +153,13 @@ function Navbar() {
               <AnimatePresence>
                 {isActive && (
                   <motion.span
+                    className="hidden md:inline-block"
                     aria-hidden key="dash"
                     initial={{ scaleX: 0, opacity: 0 }}
                     animate={{ scaleX: 1, opacity: 1 }}
                     exit={{ scaleX: 0, opacity: 0 }}
                     transition={{ duration: 0.25, ease: 'easeOut' }}
                     style={{
-                      display: 'inline-block',
                       width: '14px', height: '1px',
                       borderRadius: '1px',
                       background: c.dash,

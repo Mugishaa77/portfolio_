@@ -1,74 +1,87 @@
 import { motion } from 'framer-motion';
+import type { IconType } from 'react-icons';
 import {
   SiDjango, SiPython, SiReact, SiTypescript, SiTailwindcss,
   SiNextdotjs, SiPostgresql, SiDocker, SiGit, SiLinux, SiVite,
-  SiNodedotjs, SiPrisma,
+  SiNodedotjs, SiPrisma, SiCelery, SiRedis, SiMongodb, SiExpress,
+  SiGraphql, SiFramer, SiPwa, SiCapacitor, SiAndroid, SiExpo, SiWebrtc,
+  SiGithubactions, SiNginx, SiVercel, SiJest, SiCloudinary, SiRedux,
 } from 'react-icons/si';
-import { FaServer, FaDatabase, FaKey, FaUsers, FaTachometerAlt, FaBook, FaProjectDiagram, FaTerminal } from 'react-icons/fa';
+import { FaServer, FaKey, FaTachometerAlt, FaBell, FaMobileAlt, FaShieldAlt, FaUniversalAccess } from 'react-icons/fa';
 
-const skills = [
-  { icon: SiDjango, name: 'Django', category: 'backend' },
-  { icon: SiPython, name: 'Python', category: 'backend' },
-  { icon: FaServer, name: 'REST APIs', category: 'backend' },
-  { icon: SiPostgresql, name: 'PostgreSQL', category: 'backend' },
-  { icon: SiDocker, name: 'Docker', category: 'backend' },
-  { icon: SiNodedotjs, name: 'Node.js', category: 'backend' },
-  { icon: SiPrisma, name: 'Prisma', category: 'backend' },
-  { icon: FaProjectDiagram, name: 'Data Structures & Algorithms', category: 'backend' },
-  { icon: SiReact, name: 'React', category: 'frontend' },
-  { icon: SiTypescript, name: 'TypeScript', category: 'frontend' },
-  { icon: SiVite, name: 'Vite', category: 'frontend' },
-  { icon: SiTailwindcss, name: 'Tailwind', category: 'frontend' },
-  { icon: SiNextdotjs, name: 'Next.js', category: 'frontend' },
-  { icon: FaTachometerAlt, name: 'LCP / Web Vitals', category: 'frontend' },
-  { icon: SiGit, name: 'Git/GitHub', category: 'devops' },
-  { icon: SiLinux, name: 'Linux', category: 'devops' },
-  { icon: FaKey, name: 'JWT Auth', category: 'devops' },
-  { icon: FaDatabase, name: 'MySQL', category: 'devops' },
-  { icon: FaUsers, name: 'Atlassian', category: 'devops' },
-  { icon: FaBook, name: 'Documentation', category: 'devops' },
-  { icon: FaTerminal, name: 'Scripting', category: 'devops' },
+type Category = 'backend' | 'frontend' | 'mobile' | 'devops';
+
+const skills: { icon: IconType; name: string; category: Category }[] = [
+  { icon: SiPython,         name: 'Python',            category: 'backend' },
+  { icon: SiDjango,         name: 'Django',            category: 'backend' },
+  { icon: FaServer,         name: 'Django REST',       category: 'backend' },
+  { icon: SiCelery,         name: 'Celery',            category: 'backend' },
+  { icon: SiRedis,          name: 'Redis',             category: 'backend' },
+  { icon: SiPostgresql,     name: 'PostgreSQL',        category: 'backend' },
+  { icon: SiNodedotjs,      name: 'Node.js',           category: 'backend' },
+  { icon: SiExpress,        name: 'Express',           category: 'backend' },
+  { icon: SiPrisma,         name: 'Prisma',            category: 'backend' },
+  { icon: SiMongodb,        name: 'MongoDB',           category: 'backend' },
+  { icon: FaKey,            name: 'Auth · OTP · RBAC', category: 'backend' },
+
+  { icon: SiTypescript,     name: 'TypeScript',        category: 'frontend' },
+  { icon: SiReact,          name: 'React 19',          category: 'frontend' },
+  { icon: SiNextdotjs,      name: 'Next.js',           category: 'frontend' },
+  { icon: SiTailwindcss,    name: 'Tailwind',          category: 'frontend' },
+  { icon: SiVite,           name: 'Vite',              category: 'frontend' },
+  { icon: SiFramer,         name: 'Framer Motion',     category: 'frontend' },
+  { icon: SiRedux,          name: 'Redux Toolkit',     category: 'frontend' },
+  { icon: SiGraphql,        name: 'GraphQL · Apollo',  category: 'frontend' },
+  { icon: SiPwa,            name: 'PWA',               category: 'frontend' },
+  { icon: FaUniversalAccess, name: 'Accessibility',    category: 'frontend' },
+  { icon: FaTachometerAlt,  name: 'Core Web Vitals',   category: 'frontend' },
+
+  { icon: SiCapacitor,      name: 'Capacitor',         category: 'mobile' },
+  { icon: SiAndroid,        name: 'Android',           category: 'mobile' },
+  { icon: SiExpo,           name: 'React Native · Expo', category: 'mobile' },
+  { icon: SiWebrtc,         name: 'WebRTC',            category: 'mobile' },
+  { icon: FaBell,           name: 'Web Push',          category: 'mobile' },
+  { icon: FaMobileAlt,      name: 'M-Pesa · SMS OTP',  category: 'mobile' },
+
+  { icon: SiDocker,         name: 'Docker',            category: 'devops' },
+  { icon: SiGithubactions,  name: 'GitHub Actions',    category: 'devops' },
+  { icon: SiJest,           name: 'Jest · pytest',     category: 'devops' },
+  { icon: FaShieldAlt,      name: 'Trivy · Gitleaks',  category: 'devops' },
+  { icon: SiLinux,          name: 'Linux',             category: 'devops' },
+  { icon: SiNginx,          name: 'Nginx',             category: 'devops' },
+  { icon: SiVercel,         name: 'Vercel',            category: 'devops' },
+  { icon: SiCloudinary,     name: 'Cloudinary',        category: 'devops' },
+  { icon: SiGit,            name: 'Git · PR workflow', category: 'devops' },
 ];
 
-const categoryMeta = {
-  backend: { label: 'Backend & APIs', accent: '#457534' },
-  frontend: { label: 'Frontend', accent: '#F58F1F' },
-  devops: { label: 'DevOps & Tools', accent: '#7D8285' },
+const categoryMeta: Record<Category, { label: string; accent: string }> = {
+  backend:  { label: 'Backend, data & auth',        accent: '#457534' },
+  frontend: { label: 'Frontend',                    accent: '#F58F1F' },
+  mobile:   { label: 'Mobile, real-time & payments', accent: '#363636' },
+  devops:   { label: 'DevOps, quality & tooling',   accent: '#7D8285' },
 };
 
-// ALL skills as ghosted icons, distributed to fill the right side vertically
-const ghostIcons = [
-  { Icon: SiDjango,         color: '#457534', top: '3%',  left: '82%', size: 58, delay: 0,   duration: 14, xOffset: 8,   yOffset: -6 },
-  { Icon: SiPython,         color: '#457534', top: '8%',  left: '88%', size: 62, delay: 0.3, duration: 12, xOffset: -10, yOffset: 8  },
-  { Icon: FaServer,         color: '#457534', top: '13%', left: '78%', size: 54, delay: 0.6, duration: 15, xOffset: 6,   yOffset: -4 },
-  { Icon: SiPostgresql,     color: '#457534', top: '18%', left: '86%', size: 66, delay: 0.9, duration: 13, xOffset: -8,  yOffset: 10 },
-  { Icon: SiDocker,         color: '#457534', top: '23%', left: '80%', size: 60, delay: 1.2, duration: 11, xOffset: 10,  yOffset: -8 },
-  { Icon: SiNodedotjs,      color: '#457534', top: '28%', left: '89%', size: 56, delay: 1.5, duration: 16, xOffset: -6,  yOffset: 6  },
-  { Icon: SiPrisma,         color: '#457534', top: '33%', left: '84%', size: 52, delay: 1.8, duration: 14, xOffset: 8,   yOffset: -5 },
-  { Icon: FaProjectDiagram, color: '#457534', top: '38%', left: '91%', size: 60, delay: 2.1, duration: 12, xOffset: -12, yOffset: 9  },
-
-  { Icon: SiReact,          color: '#F58F1F', top: '43%', left: '79%', size: 68, delay: 2.4, duration: 15, xOffset: 7,   yOffset: -7 },
-    { Icon: SiVite,           color: '#F58F1F', top: '50%', left: '75%', size: 56, delay: 2.5, duration: 13, xOffset: 6,   yOffset: -6 },
-  { Icon: SiTypescript,     color: '#F58F1F', top: '48%', left: '87%', size: 56, delay: 2.7, duration: 13, xOffset: -9,  yOffset: 8  },
-  { Icon: SiTailwindcss,    color: '#F58F1F', top: '53%', left: '81%', size: 52, delay: 3,   duration: 11, xOffset: 6,   yOffset: -6 },
-  { Icon: SiNextdotjs,      color: '#F58F1F', top: '58%', left: '90%', size: 64, delay: 0.4, duration: 14, xOffset: -7,  yOffset: 5  },
-  { Icon: FaTachometerAlt,  color: '#F58F1F', top: '63%', left: '83%', size: 54, delay: 0.7, duration: 12, xOffset: 8,   yOffset: -4 },
-
-  { Icon: SiGit,            color: '#7D8285', top: '68%', left: '77%', size: 58, delay: 1,   duration: 15, xOffset: -5,  yOffset: 6  },
-  { Icon: SiLinux,          color: '#7D8285', top: '73%', left: '85%', size: 60, delay: 1.3, duration: 13, xOffset: 9,   yOffset: -8 },
-  { Icon: FaKey,            color: '#7D8285', top: '78%', left: '90%', size: 54, delay: 1.6, duration: 11, xOffset: -6,  yOffset: 7  },
-  { Icon: FaDatabase,       color: '#7D8285', top: '83%', left: '80%', size: 56, delay: 1.9, duration: 14, xOffset: 7,   yOffset: -5 },
-  { Icon: FaUsers,          color: '#7D8285', top: '88%', left: '88%', size: 52, delay: 2.2, duration: 12, xOffset: -8,  yOffset: 6  },
-  { Icon: FaBook,           color: '#7D8285', top: '93%', left: '82%', size: 58, delay: 2.5, duration: 16, xOffset: 6,   yOffset: -6 },
-  { Icon: FaTerminal,       color: '#7D8285', top: '98%', left: '86%', size: 54, delay: 2.8, duration: 13, xOffset: -7,  yOffset: 8  },
-];
+// Ghosted brand icons down the right edge, generated from the skills above
+const GHOST_LEFTS = [82, 88, 78, 86, 80, 89, 84, 91, 79, 87];
+const ghostSource = skills.filter((_, i) => i % 2 === 0);
+const ghostIcons = ghostSource.map((s, i) => ({
+  Icon: s.icon,
+  color: categoryMeta[s.category].accent === '#363636' ? '#7D8285' : categoryMeta[s.category].accent,
+  top: `${3 + (i * 95) / (ghostSource.length - 1)}%`,
+  left: `${GHOST_LEFTS[i % GHOST_LEFTS.length]}%`,
+  size: 52 + ((i * 7) % 16),
+  delay: (i * 0.3) % 3,
+  duration: 11 + (i % 6),
+  xOffset: i % 2 === 0 ? 8 : -8,
+  yOffset: i % 3 === 0 ? -6 : 7,
+}));
 
 const Skills = () => {
   const groupedSkills = skills.reduce((acc, skill) => {
     if (!acc[skill.category]) acc[skill.category] = [];
     acc[skill.category].push(skill);
     return acc;
-  }, {} as Record<string, typeof skills>);
+  }, {} as Record<Category, typeof skills>);
 
   // Dots arc (unchanged, stays in the middle-right area)
   const dotCount = 8;
@@ -115,7 +128,7 @@ const Skills = () => {
         maskImage: 'radial-gradient(ellipse at 50% 50%, black 30%, transparent 80%)',
       }} />
 
-      {/* === ALL GHOSTED ICONS (20 icons, filling the right side from top to bottom) === */}
+      {/* === GHOSTED ICONS, filling the right side from top to bottom === */}
       {ghostIcons.map(({ Icon, color, top, left, size, delay, duration, xOffset, yOffset }, idx) => (
         <motion.div
           key={idx}
@@ -127,6 +140,7 @@ const Skills = () => {
             scale: [0.95, 1.05, 0.95],
           }}
           transition={{ duration, delay, repeat: Infinity, ease: 'easeInOut' }}
+          className="hidden md:block"
           style={{
             position: 'absolute',
             top,
@@ -142,6 +156,7 @@ const Skills = () => {
       {/* === DELICATE PARTICLE RING (dots + dashed line) - unchanged === */}
       <svg
         aria-hidden
+        className="hidden md:block"
         style={{
           position: 'absolute',
           top: 0,
@@ -168,6 +183,7 @@ const Skills = () => {
       {dots.map((dot, i) => (
         <motion.div
           key={i}
+          className="hidden md:block"
           initial={{ opacity: 0, scale: 0 }}
           animate={{
             opacity: [0.5, 0.85, 0.5],
@@ -230,14 +246,14 @@ const Skills = () => {
             fontFamily: "'EB Garamond', Georgia, serif",
             fontSize: '18px', color: '#7D8285',
           }}>
-            Tools and technologies I use for systems, UIs, and modern React frameworks
+            What I use day to day, from schema and background jobs to interfaces and Android apps
           </p>
         </motion.div>
 
         {/* Skill groups */}
         <div className="space-y-10">
           {Object.entries(groupedSkills).map(([category, items]) => {
-            const meta = categoryMeta[category as keyof typeof categoryMeta];
+            const meta = categoryMeta[category as Category];
             return (
               <div key={category}>
                 {/* Category label */}
@@ -334,7 +350,7 @@ const Skills = () => {
               fontStyle: 'italic',
               fontSize: '14px', color: '#457534',
             }}>
-              Full-stack engineer · Systems & UI · Next.js · Django
+              Full-stack engineer · Systems & UI · Django · Next.js · Android
             </p>
           </div>
         </motion.div>
