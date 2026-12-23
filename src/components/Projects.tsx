@@ -2,16 +2,12 @@ import { motion } from 'framer-motion';
 import { FaExternalLinkAlt, FaGithub, FaVideo, FaChevronLeft, FaChevronRight, FaWordpress, FaShoppingCart, FaPaintBrush, FaBolt, FaCogs, FaLock } from 'react-icons/fa';
 import { useRef, useState, useEffect } from 'react';
 import taskManager from '../media/task-manager.webp';
-import nexus from '../media/nexus.webp';
 import nv from '../media/nv.webp';
 import discoverGolf from '../media/discover_golf.webp';
 import vegrid from '../media/Vegrid.webp';
 import rafiki from '../media/RafikiMarine.webp';
 import jakazi from '../media/jakazi.webp';
 import dataDrive from '../media/dataarive.webp';
-import atlas from '../media/atlas_home.webp';
-import evergreen from '../media/evergreen_home.webp';
-import darasani from '../media/darasani_one.webp';
 
 /* ─── Palette ──────────────────────────────────────────────────────────────
    Basalt Black  #363636   Leaf Green  #457534
@@ -145,65 +141,6 @@ const featuredProjects: Project[] = [
     demoVideo: "https://www.loom.com/share/ccea7350b9ab46129bebdbb19b897dde",
     liveLink: "https://task-manager-swart-two.vercel.app/",
     isPrivate: true,
-  },
-];
-
-const moreProjects: Project[] = [
-  {
-    title: "Project Nexus",
-    role: "ALX capstone",
-    year: "2025",
-    description: "A React Native (Expo) social feed on GraphQL, with infinite scroll and instant like, comment and share feedback.",
-    points: [
-      "Apollo Client queries with infinite scrolling and optimistic interactions.",
-      "React Navigation stacks and tabs, Reanimated transitions, and image picking.",
-    ],
-    tech: ["React Native", "Expo", "GraphQL", "Apollo", "Reanimated"],
-    image: nexus,
-    demoVideo: "https://www.loom.com/share/7bdb073e614a4301ae46d6e40ec9cf1f",
-    codeLink: "https://github.com/Mugishaa77/alx-project-nexus",
-  },
-  {
-    title: "Atlas Tea Brokers",
-    role: "Client",
-    year: "2023 – 2024",
-    description: "A tea-brokerage website with auction schedules, sale catalogues, monthly industry reports, and estate and factory directories.",
-    points: [
-      "Auction schedules and sale catalogues that buyers can browse by sale.",
-      "Monthly industry reports, plus estate and factory directories.",
-    ],
-    tech: ["React", "JavaScript", "CSS"],
-    image: atlas,
-    liveLink: "https://atlas-omega.vercel.app/",
-    codeLink: "https://github.com/Mugishaa77/atlas",
-  },
-  {
-    title: "Evergreen Farms",
-    role: "Full stack",
-    year: "2023",
-    description: "A multi-vendor agribusiness store linking farmers, grocers (mama mboga) and buyers. My first full-stack product.",
-    points: [
-      "React and Redux Toolkit frontend, with an Express, MongoDB, JWT and Joi API hosted on Railway.",
-      "A three-sided role model with Cloudinary media uploads.",
-    ],
-    tech: ["React", "Redux Toolkit", "Express", "MongoDB", "JWT"],
-    image: evergreen,
-    liveLink: "https://evergreen-farms-limited.vercel.app/",
-    codeLink: "https://github.com/Mugishaa77/evergreen-farms-limited",
-  },
-  {
-    title: "Darasani Hub",
-    role: "Two-person team",
-    year: "2024",
-    description: "The React frontend for an ed-tech organisation, built and maintained as a two-person team.",
-    points: [
-      "React frontend for an ed-tech organisation's public website.",
-      "Shared ownership of the codebase in a two-person team.",
-    ],
-    tech: ["React", "JavaScript", "CSS"],
-    image: darasani,
-    liveLink: "https://sal-darasani.vercel.app/",
-    codeLink: "https://github.com/Mugishaa77/sal-darasani",
   },
 ];
 
@@ -645,25 +582,6 @@ const Projects = () => {
         </motion.div>
 
         <ProjectCarousel projects={featuredProjects} isFeatured={true} />
-
-        {/* Earlier and smaller builds */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          style={{ marginTop: '80px', marginBottom: '12px' }}
-        >
-          <div style={{ height: '1px', maxWidth: '340px', margin: '0 auto 36px', background: '#7D8285', opacity: 0.3 }} />
-          <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '26px', fontWeight: 600, color: '#F2EFE9' }}>
-            More builds
-          </h3>
-          <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontStyle: 'italic', color: '#A9A59D', fontSize: '16px', marginTop: '6px' }}>
-            Earlier client sites, team work and learning projects, with open code
-          </p>
-        </motion.div>
-
-        <ProjectCarousel projects={moreProjects} isFeatured={false} />
 
         {/* WordPress section */}
         <motion.div
